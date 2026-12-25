@@ -6,7 +6,7 @@ export type MyD1SocialChannel = {
   inboxStatus: "manual-capture" | "api-needed" | "not-configured";
 };
 
-const FACEBOOK_PROFILE_ID = "61591233282921";
+const FACEBOOK_PROFILE_ID = "1258810867304870";
 
 export const myd1SocialChannels: MyD1SocialChannel[] = [
   {
