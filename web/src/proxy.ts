@@ -1,8 +1,6 @@
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import type { D1Role } from "@d1/shared";
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { canAccessRoute, getRoleHome } from "@/lib/data/services";
 
 const roles = new Set<D1Role>(["athlete", "coach", "recruiter", "media_partner", "admin"]);
@@ -43,26 +41,13 @@ function redirectToSignIn(request: NextRequest) {
   return NextResponse.redirect(signInUrl);
 }
 
-function publicAthleteProfileIsVisible() {
-  try {
-    const profilePath = resolve(process.cwd(), "..", "data", "user-state", "profile.json");
-    if (!existsSync(profilePath)) return false;
-    const profile = JSON.parse(readFileSync(profilePath, "utf8")) as { visibility?: string };
-    return profile.visibility === "public";
-  } catch {
-    return false;
-  }
-}
-
 export function proxy(request: NextRequest) {
   const role = readRole(request);
   const { pathname } = request.nextUrl;
 
   if (!role) {
-    if (pathname.startsWith("/athletes/")) {
-      return publicAthleteProfileIsVisible() ? NextResponse.next() : redirectToSignIn(request);
-    }
-
+    // Athlete profile pages (/athletes/*) are public: they render public
+    // directory/roster records and must not require sign-in.
     if (isProtectedPath(pathname)) {
       return redirectToSignIn(request);
     }

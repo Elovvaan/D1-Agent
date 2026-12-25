@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Bookmark, Film, Mail, PlayCircle, Search, Share2, ShieldCheck, Star, UserRound } from "lucide-react";
 import { recordRecruiterInterest } from "@/app/actions/public-profile-actions";
 import { brandConfig, publicProfileUrl } from "@/lib/domain-config";
+import { getDirectoryGraph } from "@/lib/data/directory-graph";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -44,6 +46,35 @@ function text(value?: string | number) {
   return value === undefined || value === null ? "" : String(value).trim();
 }
 
+// Public athlete profiles are backed by the public directory graph: an
+// /athletes/<id> URL whose id matches an imported player record renders that
+// player's public record (name, school, position, class) without sign-in.
+function directoryProfile(athleteId: string): SavedProfile | null {
+  try {
+    const node = getDirectoryGraph().nodes.find((item) => item.type === "player" && item.id === athleteId);
+    if (!node) return null;
+    const field = (name: string) => node.fields.find((item) => item.name === name)?.value;
+    const gradYear = field("graduationYear");
+    return {
+      fullName: node.name,
+      sport: field("sport"),
+      primaryPosition: field("position"),
+      jerseyNumber: field("jerseyNumber"),
+      schoolName: field("schoolName") ?? field("teamName"),
+      classYear: gradYear ? Number(gradYear) : undefined,
+      visibility: "public"
+    };
+  } catch {
+    return null;
+  }
+}
+
+function publicProfile(athleteId: string): SavedProfile | null {
+  if (athleteId !== "athlete-current") return directoryProfile(athleteId);
+  const saved = readJson<SavedProfile>("profile.json", {});
+  return saved.visibility === "public" ? saved : null;
+}
+
 function cacheSafeUrl(url?: string, version?: string) {
   if (!url) return "";
   return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version || "current")}`;
@@ -73,8 +104,8 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ athleteId: string }> }): Promise<Metadata> {
   const { athleteId } = await params;
-  const profile = readJson<SavedProfile>("profile.json", {});
-  const name = text(profile.fullName);
+  const profile = publicProfile(athleteId);
+  const name = text(profile?.fullName);
   return {
     title: name ? `${name} | ${brandConfig.primaryBrand}` : `Athlete Profile | ${brandConfig.primaryBrand}`,
     description: name ? `${name} public athlete profile on ${brandConfig.primaryBrand}.` : `Public athlete profile on ${brandConfig.primaryBrand}.`,
@@ -84,12 +115,13 @@ export async function generateMetadata({ params }: { params: Promise<{ athleteId
 
 export default async function PublicAthletePage({ params }: { params: Promise<{ athleteId: string }> }) {
   const { athleteId } = await params;
-  const profile = readJson<SavedProfile>("profile.json", {});
-  const hero = readJson<HeroMedia>("hero-media.json", {});
+  const profile = publicProfile(athleteId);
+  if (!profile) notFound();
+  const hero = athleteId === "athlete-current" ? readJson<HeroMedia>("hero-media.json", {}) : {};
   const name = text(profile.fullName);
   const avatarSrc = cacheSafeUrl(profile.avatarUrl, profile.avatarUpdatedAt);
   const positionLine = [text(profile.primaryPosition), text(profile.secondaryPosition)].filter(Boolean).join(" / ");
-  const identity = [positionLine, text(profile.sport), text(profile.schoolName), profile.classYear ? `Class of ${profile.classYear}` : "", text(profile.hometown)].filter(Boolean);
+  const identity = [positionLine, profile.jerseyNumber ? `#${text(profile.jerseyNumber)}` : "", text(profile.sport), text(profile.schoolName), profile.classYear ? `Class of ${profile.classYear}` : "", text(profile.hometown)].filter(Boolean);
   const hasProfile = Boolean(name || identity.length || avatarSrc || hero.playerCutoutUrl || hero.videoUrl || hero.thumbnailUrl);
   const highlightHref = hero.videoUrl || "";
 
