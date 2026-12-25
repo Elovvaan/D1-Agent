@@ -68,6 +68,30 @@ export function parseMaxPrepsTeamUrl(href: string) {
   } catch { return null; }
 }
 
+// College athletics sites (Sidearm pattern, e.g. mgoblue.com,
+// utahutes.com) serve rosters from /sports/<sport>/roster, which carries
+// no school identity in the URL. Verified college loads therefore carry
+// explicit schoolState / schoolCity / schoolSlug / mascot fields on every
+// entity; when those are present, resolve the same school/team node shape
+// the MaxPreps URL parser produces.
+export function parseCollegeTeamUrl(href: string, entity: ImportedEntity) {
+  try {
+    const parts = new URL(href).pathname.split("/").filter(Boolean);
+    if (parts[0] !== "sports" || !parts[1] || parts[2] !== "roster") return null;
+    const state = field(entity, "schoolState");
+    const city = field(entity, "schoolCity");
+    const schoolSlug = field(entity, "schoolSlug");
+    if (!state || !city || !schoolSlug) return null;
+    const mascot = field(entity, "mascot");
+    const schoolMascotSlug = mascot ? `${slug(schoolSlug)}-${slug(mascot)}` : slug(schoolSlug);
+    return { state: state.toUpperCase(), city: slug(city), schoolSlug: slug(schoolSlug), mascot, schoolMascotSlug, sport: parts[1] };
+  } catch { return null; }
+}
+
+function parseTeamUrl(href: string, entity: ImportedEntity) {
+  return parseMaxPrepsTeamUrl(href) ?? parseCollegeTeamUrl(href, entity);
+}
+
 export function resolveOrg(run: ImportRun): DirectoryGraphNode {
   const sourceName = run.publisherOrganization?.name ?? run.sourceTitle ?? new URL(run.sourceUrl).hostname.replace(/^www\./, "");
   const orgType = run.publisherOrganization?.org_type ?? (run.sourceRegistry?.source_type?.includes("association") ? "STATE_ASSOCIATION" : "PUBLISHER");
@@ -77,7 +101,7 @@ export function resolveOrg(run: ImportRun): DirectoryGraphNode {
 
 export function resolveSchool(entity: ImportedEntity): DirectoryGraphNode | null {
   const teamUrl = field(entity, "profileUrl") ?? field(entity, "teamUrl") ?? entity.sourceUrl;
-  const parsed = parseMaxPrepsTeamUrl(teamUrl);
+  const parsed = parseTeamUrl(teamUrl, entity);
   const teamName = field(entity, "teamName") ?? field(entity, "schoolName") ?? field(entity, "name") ?? "";
   if (!parsed) {
     if (!teamName) return null;
@@ -89,7 +113,7 @@ export function resolveSchool(entity: ImportedEntity): DirectoryGraphNode | null
 
 export function resolveTeam(entity: ImportedEntity): DirectoryGraphNode | null {
   const teamUrl = field(entity, "profileUrl") ?? field(entity, "teamUrl") ?? entity.sourceUrl;
-  const parsed = parseMaxPrepsTeamUrl(teamUrl);
+  const parsed = parseTeamUrl(teamUrl, entity);
   const teamName = field(entity, "teamName") ?? field(entity, "schoolName") ?? field(entity, "name") ?? "";
   const sport = field(entity, "sport") ?? parsed?.sport;
   if (!parsed || !sport) return null;
@@ -101,7 +125,7 @@ export function resolvePlayer(entity: ImportedEntity): DirectoryGraphNode | null
   const name = field(entity, "playerName") ?? field(entity, "athleteName") ?? field(entity, "name") ?? "";
   if (!name) return null;
   const teamUrl = field(entity, "profileUrl") ?? field(entity, "teamUrl") ?? entity.sourceUrl;
-  const parsed = parseMaxPrepsTeamUrl(teamUrl);
+  const parsed = parseTeamUrl(teamUrl, entity);
   const schoolName = field(entity, "schoolName") ?? field(entity, "teamName") ?? parsed?.schoolSlug?.replaceAll("-", " ");
   const sport = field(entity, "sport") ?? parsed?.sport;
   const position = field(entity, "position");

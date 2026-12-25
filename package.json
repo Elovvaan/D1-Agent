@@ -13,6 +13,7 @@
     "import:public-url": "node scripts/import-public-url.mjs",
     "import:public-deep": "node scripts/import-public-deep.mjs",
     "import:source-registry": "node scripts/import-source-registry.mjs",
+    "refresh:rosters": "node scripts/ingestion/run-registry-refresh.mjs",
     "migrate:check": "node scripts/migrate-check.mjs"
   },
   "devDependencies": {

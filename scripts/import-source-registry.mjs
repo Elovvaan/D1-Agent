@@ -5,6 +5,13 @@ const args = parseArgs(process.argv.slice(2));
 
 function matchesFilter(source) {
   if (source.enabled === false) return false;
+  // Per-school roster feeds (source_type "school_roster") belong to the
+  // roster refresh runner (scripts/ingestion/run-registry-refresh.mjs),
+  // which pulls them through the roster adapter with a review gate. The
+  // deep-discovery crawler must never consume them: generic crawling of
+  // roster pages is what produced the Smart Pull pollution cleaned up on
+  // Dec 25, 2026.
+  if (String(source.source_type ?? "").toLowerCase() === "school_roster") return false;
   if (args.state && String(source.state ?? "").toLowerCase() !== args.state.toLowerCase()) return false;
   if (args["source-type"] && String(source.source_type ?? "").toLowerCase() !== args["source-type"].toLowerCase()) return false;
   if (args.sport) {

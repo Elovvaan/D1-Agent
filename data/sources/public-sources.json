@@ -17,8 +17,314 @@
     "country": "US",
     "source_level": "national",
     "source_type": "rankings_page",
-    "sports_supported": ["basketball"],
+    "sports_supported": [
+      "basketball"
+    ],
     "notes": "National aggregator seed source for the adapter-based ranking-page parser. Parsed through adapter_maxpreps when fingerprint confidence is high.",
     "enabled": true
+  },
+  {
+    "source_name": "Beaver Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/beaver/beaver-beavers/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 1A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Beaver",
+    "school_id": "school-UT-beaver-beaver-beavers",
+    "team_id": "team-UT-beaver-beaver-beavers-football",
+    "roster_url": "https://www.maxpreps.com/ut/beaver/beaver-beavers/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Duchesne Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/duchesne/duchesne-eagles/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 1A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Duchesne",
+    "school_id": "school-UT-duchesne-duchesne-eagles",
+    "team_id": "team-UT-duchesne-duchesne-eagles-football",
+    "roster_url": "https://www.maxpreps.com/ut/duchesne/duchesne-eagles/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Delta Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/delta/delta-rabbits/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 2A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Delta",
+    "school_id": "school-UT-delta-delta-rabbits",
+    "team_id": "team-UT-delta-delta-rabbits-football",
+    "roster_url": "https://www.maxpreps.com/ut/delta/delta-rabbits/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "San Juan Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/blanding/san-juan-broncos/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 2A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "San Juan",
+    "school_id": "school-UT-blanding-san-juan-broncos",
+    "team_id": "team-UT-blanding-san-juan-broncos-football",
+    "roster_url": "https://www.maxpreps.com/ut/blanding/san-juan-broncos/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Logan Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/logan/logan-grizzlies/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 3A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Logan",
+    "school_id": "school-UT-logan-logan-grizzlies",
+    "team_id": "team-UT-logan-logan-grizzlies-football",
+    "roster_url": "https://www.maxpreps.com/ut/logan/logan-grizzlies/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Morgan Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/morgan/morgan-trojans/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 3A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Morgan",
+    "school_id": "school-UT-morgan-morgan-trojans",
+    "team_id": "team-UT-morgan-morgan-trojans-football",
+    "roster_url": "https://www.maxpreps.com/ut/morgan/morgan-trojans/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Ridgeline Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/millville/ridgeline-riverhawks/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 4A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Ridgeline",
+    "school_id": "school-UT-millville-ridgeline-riverhawks",
+    "team_id": "team-UT-millville-ridgeline-riverhawks-football",
+    "roster_url": "https://www.maxpreps.com/ut/millville/ridgeline-riverhawks/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Skyline Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/skyline-eagles/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 4A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Skyline",
+    "school_id": "school-UT-salt-lake-city-skyline-eagles",
+    "team_id": "team-UT-salt-lake-city-skyline-eagles-football",
+    "roster_url": "https://www.maxpreps.com/ut/salt-lake-city/skyline-eagles/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Orem Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/orem/orem-tigers/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 5A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Orem",
+    "school_id": "school-UT-orem-orem-tigers",
+    "team_id": "team-UT-orem-orem-tigers-football",
+    "roster_url": "https://www.maxpreps.com/ut/orem/orem-tigers/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "West Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/west-panthers/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 5A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "West",
+    "school_id": "school-UT-salt-lake-city-west-panthers",
+    "team_id": "team-UT-salt-lake-city-west-panthers-football",
+    "roster_url": "https://www.maxpreps.com/ut/salt-lake-city/west-panthers/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Corner Canyon Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/draper/corner-canyon-chargers/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 6A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Corner Canyon",
+    "school_id": "school-UT-draper-corner-canyon-chargers",
+    "team_id": "team-UT-draper-corner-canyon-chargers-football",
+    "roster_url": "https://www.maxpreps.com/ut/draper/corner-canyon-chargers/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Skyridge Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/lehi/skyridge-falcons/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 6A state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Skyridge",
+    "school_id": "school-UT-lehi-skyridge-falcons",
+    "team_id": "team-UT-lehi-skyridge-falcons-football",
+    "roster_url": "https://www.maxpreps.com/ut/lehi/skyridge-falcons/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Milford Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/milford/milford-tigers/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 8-player state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Milford",
+    "school_id": "school-UT-milford-milford-tigers",
+    "team_id": "team-UT-milford-milford-tigers-football",
+    "roster_url": "https://www.maxpreps.com/ut/milford/milford-tigers/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Rich Football Roster (MaxPreps)",
+    "source_url": "https://www.maxpreps.com/ut/randolph/rich-rebels/football/roster/",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "Per-school roster feed for the registry refresh runner (scripts/ingestion/run-registry-refresh.mjs). UHSAA 8-player state finalist, 2026. Weekly in-season refresh; new/changed records land as pending_review, never auto-published.",
+    "enabled": true,
+    "school": "Rich",
+    "school_id": "school-UT-randolph-rich-rebels",
+    "team_id": "team-UT-randolph-rich-rebels-football",
+    "roster_url": "https://www.maxpreps.com/ut/randolph/rich-rebels/football/roster/",
+    "level": "hs",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Michigan Football Roster (mgoblue.com)",
+    "source_url": "https://mgoblue.com/sports/football/roster",
+    "state": "Michigan",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "NCAA FBS - Big Ten. Sidearm site: no roster adapter yet, so the refresh runner skips it; refresh manually with scripts/ingestion/load-college-roster-csv.mjs. Seeded from the verified Dec 25, 2026 pull (incoming signing class as listed).",
+    "enabled": true,
+    "school": "Michigan",
+    "school_id": "school-MI-ann-arbor-michigan-wolverines",
+    "team_id": "team-MI-ann-arbor-michigan-wolverines-football",
+    "roster_url": "https://mgoblue.com/sports/football/roster",
+    "level": "college",
+    "tier": "weekly"
+  },
+  {
+    "source_name": "Utah Football Roster (utahutes.com)",
+    "source_url": "https://utahutes.com/sports/football/roster",
+    "state": "Utah",
+    "country": "US",
+    "source_level": "school",
+    "source_type": "school_roster",
+    "sports_supported": [
+      "football"
+    ],
+    "notes": "NCAA FBS - Big 12. Sidearm site: no roster adapter yet, so the refresh runner skips it; refresh manually with scripts/ingestion/load-college-roster-csv.mjs. Seeded from the verified Dec 25, 2026 pull (full 2026 team).",
+    "enabled": true,
+    "school": "Utah",
+    "school_id": "school-UT-salt-lake-city-utah-utes",
+    "team_id": "team-UT-salt-lake-city-utah-utes-football",
+    "roster_url": "https://utahutes.com/sports/football/roster",
+    "level": "college",
+    "tier": "weekly"
   }
 ]

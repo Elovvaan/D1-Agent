@@ -1,5 +1,14 @@
 function stripTags(value) {
-  return String(value ?? "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  return String(value ?? "")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&rsquo;|&lsquo;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function cellsFromRow(rowHtml) {
@@ -84,7 +93,9 @@ export function parseRosterPage({ html, hints = {} }) {
       const cellIndex = chosen.columns[key];
       return cellIndex === undefined ? undefined : cells[cellIndex]?.text;
     };
-    const name = at("name");
+    // MaxPreps appends a "Claimed profile" badge to the name cell of
+    // claimed athletes; it is page chrome, not part of the player's name.
+    const name = at("name")?.replace(/\s*claimed profile\s*$/i, "").trim();
     if (!name) continue;
     const nameCellHtml = cells[chosen.columns.name]?.html ?? "";
     const href = nameCellHtml.match(/<a[^>]+href=["']([^"']+)["']/i)?.[1];

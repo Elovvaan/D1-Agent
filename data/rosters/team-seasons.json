@@ -185,5 +185,27 @@
     "level": "hs",
     "source_url": "https://www.maxpreps.com/ut/randolph/rich-rebels/football/roster/",
     "confidence": 0.85
+  },
+  {
+    "id": "TS_team-MI-ann-arbor-michigan-wolverines-football_2026-27",
+    "team_id": "team-MI-ann-arbor-michigan-wolverines-football",
+    "school_id": "school-MI-ann-arbor-michigan-wolverines",
+    "season_id": "2026-27",
+    "sport": "football",
+    "gender": "mens",
+    "level": "college",
+    "source_url": "https://mgoblue.com/sports/football/roster",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-salt-lake-city-utah-utes-football_2026-27",
+    "team_id": "team-UT-salt-lake-city-utah-utes-football",
+    "school_id": "school-UT-salt-lake-city-utah-utes",
+    "season_id": "2026-27",
+    "sport": "football",
+    "gender": "mens",
+    "level": "college",
+    "source_url": "https://utahutes.com/sports/football/roster",
+    "confidence": 0.85
   }
 ]

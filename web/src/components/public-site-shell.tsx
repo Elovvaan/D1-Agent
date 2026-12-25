@@ -13,6 +13,7 @@ const navItems: PublicNavItem[] = [
   { href: "/", label: "Home" },
   { href: "/discover", label: "Discover" },
   { href: "/search", label: "Search" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/schools", label: "Schools" },
   { href: "/sports", label: "Sports" },
