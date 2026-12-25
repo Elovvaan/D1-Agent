@@ -18,3 +18,5 @@ __pycache__
 /data/athlete-onboarding/
 /data/media-partner/
 /data/public-profile-actions/
+
+.netlify/

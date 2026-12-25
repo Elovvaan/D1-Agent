@@ -30,15 +30,22 @@ try {
   assert.equal(gateway.exitCode,null);
   const locked = await (await fetch(ops)).text();
   assert.ok(locked.includes('Unlock Platform Management'));
+  const denied = await send(locked,{accessCode:randomUUID()});
+  assert.equal(denied.headers.get('set-cookie'),null);
+  assert.ok(denied.headers.get('location')?.includes('operator-denied'));
   const login = await send(locked,{accessCode:code});
   assert.equal(login.status,303);
   const cookie = login.headers.get('set-cookie').split(';')[0];
+  const invalid = cookie.slice(0,-1) + (cookie.endsWith('a') ? 'b' : 'a');
+  const rejected = await fetch(ops,{headers:{cookie:invalid}});
+  assert.ok((await rejected.text()).includes('Unlock Platform Management'));
   const editor = await (await fetch(ops,{headers:{cookie}})).text();
   const form = editor.split('<form').find(f=>f.split('</form>')[0].includes('name="pageKey"'));
   assert.ok(form,'Page editor unavailable');
   const headline = randomUUID();
   assert.equal((await send(form,{pageKey:'events',headline},cookie)).status,303);
   assert.ok((await (await fetch(preview+'/events')).text()).includes(headline));
+  assert.equal((await fetch(preview+'/brand/MYD1%20LOGO.png')).status,200);
   for(const path of ['/operations','/admin','/api/uploads/private','/profile']) {
     assert.equal((await fetch(preview+path,{headers:{cookie}})).status,404);
   }

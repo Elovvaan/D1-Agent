@@ -25,3 +25,9 @@ Inventory projects, environments, mounts, volume backups, PostgreSQL and buckets
 Run node scripts/recovery-inventory.mjs SOURCE NEW_MANIFEST outside public storage with absolute paths. Manifest paths can contain personal information. Compare hashes and counts before merging into a separate staging copy. Resolve conflicts manually and verify restored media links. Never restore over live data.
 
 Before DNS changes verify authentication isolation, uploads, publication, rollback, free-tier usage and all routes on a temporary hostname. Record current DNS and TTL for rollback. Leave Railway resources intact pending explicit authorization.
+
+## Verified staging deployment
+
+The approved public review site is https://myd1-sports-staging.netlify.app/ on the Netlify Free team. Deployment 6b2dcb03367dec7b1edd01b8 contains only the exported staging directory. Anonymous checks returned 200 for all 13 HTML routes, the stylesheet and the logo. Operations, admin and an upload API probe returned 404. This project is publicly visible. Never deploy the repository root or private files here.
+
+The full production build and local test ran on Linux with Node 24. General user authentication, Windows launch, Railway recovery, public form submission and multi-user operation remain unverified. The original domain returned an application-not-found response before deployment and was left unchanged.
