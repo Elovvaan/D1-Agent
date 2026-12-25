@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -25,7 +26,7 @@ function value(formData: FormData, key: string) {
 async function writePublicProfileAction(kind: string, payload: Record<string, string>) {
   const now = new Date().toISOString();
   const id = `${kind}-${randomUUID()}`;
-  const dir = resolve(process.cwd(), "..", "data", "public-profile-actions");
+  const dir = platformDataPath("public-profile-actions");
   await mkdir(dir, { recursive: true });
   await writeFile(resolve(dir, `${id}.json`), `${JSON.stringify({ id, kind, occurredAt: now, ...payload }, null, 2)}\n`, "utf8");
 }
@@ -39,7 +40,7 @@ async function readJsonFile<T>(filePath: string, fallback: T): Promise<T> {
 }
 
 function userStatePath(fileName: string) {
-  return resolve(process.cwd(), "..", "data", "user-state", fileName);
+  return platformDataPath("user-state", fileName);
 }
 
 function publicUploadPath(fileName: string) {
@@ -82,7 +83,7 @@ async function saveUploadedFile(file: File, prefix: string, accept?: "image" | "
 
 export async function recordVisibilityControl(formData: FormData) {
   const athleteId = value(formData, "athleteId");
-  const profileDir = resolve(process.cwd(), "..", "data", "user-state");
+  const profileDir = platformDataPath("user-state");
   const profilePath = userStatePath("profile.json");
   await mkdir(profileDir, { recursive: true });
   const existingProfile = await readJsonFile<Record<string, unknown>>(profilePath, {});
@@ -105,7 +106,7 @@ export async function saveProfileVisibility(formData: FormData) {
   let status = "visibility-saved";
 
   try {
-    const profileDir = resolve(process.cwd(), "..", "data", "user-state");
+    const profileDir = platformDataPath("user-state");
     const profilePath = userStatePath("profile.json");
     await mkdir(profileDir, { recursive: true });
     const existingProfile = await readJsonFile<Record<string, unknown>>(profilePath, {});
@@ -140,7 +141,7 @@ export async function recordRecruiterInterest(formData: FormData) {
 }
 
 export async function saveProfileDetails(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("profile.json");
   let status = "profile-saved";
 
@@ -189,7 +190,7 @@ export async function saveProfilePicture(_prevState: ProfilePictureActionState, 
     }
 
     const upload = await saveUploadedFile(file, "profile-picture", "image");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("profile.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<Record<string, unknown>>(filePath, {});
@@ -216,7 +217,7 @@ export async function saveTranscriptUpload(formData: FormData) {
   try {
     const file = formData.get("transcript");
     const upload = await saveUploadedFile(file instanceof File ? file : new File([], ""), "transcript");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("documents.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<Record<string, unknown>>(filePath, {});
@@ -234,7 +235,7 @@ export async function saveTranscriptUpload(formData: FormData) {
 }
 
 export async function savePublicProfileIntake(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("profile-intake.json");
   const existing = await readJsonFile<{
     measurables?: Record<string, string>;
@@ -292,7 +293,7 @@ export async function savePublicProfileIntake(formData: FormData) {
 }
 
 export async function saveAthleticPerformanceIntake(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("profile-intake.json");
   let status = "performance-saved";
   try {
@@ -342,7 +343,7 @@ export async function saveAthleticPerformanceIntake(formData: FormData) {
 }
 
 export async function saveAthleteProgression(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("profile.json");
   const selectedLevel = value(formData, "progressionLevel") as ProgressionLevel;
   const returnTo = value(formData, "returnTo") || "/profile";
@@ -380,7 +381,7 @@ export async function saveSupportingDocument(formData: FormData) {
   try {
     const file = formData.get("supportingDocument");
     const upload = await saveUploadedFile(file instanceof File ? file : new File([], ""), "supporting-document");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("documents.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<{ supportingDocuments?: Array<Record<string, string>> }>(filePath, {});
@@ -417,7 +418,7 @@ export async function saveSupportingDocument(formData: FormData) {
 }
 
 export async function saveBrandLinks(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("brand-links.json");
   const links = {
     instagram: value(formData, "instagram").trim(),
@@ -442,7 +443,7 @@ export async function saveBrandLinks(formData: FormData) {
 }
 
 export async function saveAccountPreferences(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("account-settings.json");
   let status = "settings-saved";
 
@@ -476,7 +477,7 @@ export async function saveHeroPlayerPhoto(formData: FormData) {
   try {
     const file = formData.get("heroPlayerPhoto");
     const upload = await saveUploadedFile(file instanceof File ? file : new File([], ""), "hero-player-photo", "image");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("hero-media.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<Record<string, unknown>>(filePath, {});
@@ -497,7 +498,7 @@ export async function saveHeroBackgroundVideo(formData: FormData) {
   try {
     const file = formData.get("heroBackgroundVideo");
     const upload = await saveUploadedFile(file instanceof File ? file : new File([], ""), "hero-background-video", "video");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("hero-media.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<Record<string, unknown>>(filePath, {});
@@ -540,7 +541,7 @@ export async function saveFilmUpload(formData: FormData) {
       throw new Error("Film upload exceeds the V1 local upload limit.");
     }
     const upload = await saveUploadedFile(file, "film", "video");
-    const dir = resolve(process.cwd(), "..", "data", "user-state");
+    const dir = platformDataPath("user-state");
     const filePath = userStatePath("uploads.json");
     await mkdir(dir, { recursive: true });
     const existing = await readJsonFile<{ films?: Array<Record<string, string>> }>(filePath, { films: [] });
@@ -557,7 +558,7 @@ export async function saveFilmUpload(formData: FormData) {
 export async function saveHighlightUpload(formData: FormData) {
   const file = formData.get("highlight");
   const upload = await saveUploadedFile(file instanceof File ? file : new File([], ""), "highlight");
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("uploads.json");
   await mkdir(dir, { recursive: true });
   const existing = await readJsonFile<{ highlights?: Array<Record<string, string>> }>(filePath, { highlights: [] });

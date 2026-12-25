@@ -54,3 +54,5 @@ export default function LockedInPage() {
     </PublicSiteShell>
   );
 }
+
+export const dynamic = "force-dynamic";

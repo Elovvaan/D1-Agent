@@ -1,4 +1,6 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
+import { requireOperator } from "@/lib/operator-session";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -63,7 +65,7 @@ function toSchool(proposal: CanonicalProposal, sourceUrl: string, importedAt: st
 
 async function readRuntimeSchools() {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", NCES_SCHOOLS_FILE);
+    const filePath = platformDataPath("user-state", NCES_SCHOOLS_FILE);
     const data = JSON.parse(await readFile(filePath, "utf8")) as { items?: RuntimeNcesSchool[] };
     return Array.isArray(data.items) ? data.items : [];
   } catch {
@@ -72,7 +74,7 @@ async function readRuntimeSchools() {
 }
 
 async function writeRuntimeSchools(incoming: RuntimeNcesSchool[]) {
-  const root = resolve(process.cwd(), "..", "data", "user-state");
+  const root = platformDataPath("user-state");
   await mkdir(root, { recursive: true });
   const existing = await readRuntimeSchools();
   const merged = new Map<string, RuntimeNcesSchool>();
@@ -86,6 +88,8 @@ async function audit(action: string, payload: Record<string, unknown>) {
 }
 
 export async function syncNcesCcdFromSource(formData: FormData) {
+  await requireOperator();
+
   const sourceUrl = value(formData, "sourceUrl") || process.env.MYD1_NCES_CCD_CSV_URL || "";
   const sourceName = value(formData, "sourceName") || "NCES CCD Source Sync";
   if (!sourceUrl || !/^https?:\/\//i.test(sourceUrl)) redirect("/operations/nces?status=nces-source-missing");

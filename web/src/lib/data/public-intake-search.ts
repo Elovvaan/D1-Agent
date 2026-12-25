@@ -1,12 +1,12 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import type { PublicDirectoryResult } from "./services";
 
 type ExtractedAthlete = { name?: string; school?: string; city?: string; state?: string };
 type ExtractedCoach = { name?: string; roles?: string[]; school?: string; sport?: string; state?: string };
 type IntakeRecord = { id: string; sourceType?: string; state?: string; stateCode?: string; district?: string; school?: string; sport?: string; classYear?: string; sourceUrl?: string; sourceName?: string; notes?: string; athleteText?: string; extractedAthletes?: ExtractedAthlete[]; extractedCoaches?: ExtractedCoach[]; extractedCount?: number; extractedCoachCount?: number; sourceFetchStatus?: string; status?: string; createdAt?: string; pdf?: { name?: string; type?: string; size?: number } };
 
-function readOperatorIntake() { try { const filePath = resolve(process.cwd(), "..", "data", "user-state", "operator-data-intake.json"); if (!existsSync(filePath)) return [] as IntakeRecord[]; const data = JSON.parse(readFileSync(filePath, "utf8")) as { items?: IntakeRecord[] }; return Array.isArray(data.items) ? data.items : []; } catch { return [] as IntakeRecord[]; } }
+function readOperatorIntake() { try { const filePath = platformDataPath("user-state", "operator-data-intake.json"); if (!existsSync(filePath)) return [] as IntakeRecord[]; const data = JSON.parse(readFileSync(filePath, "utf8")) as { items?: IntakeRecord[] }; return Array.isArray(data.items) ? data.items : []; } catch { return [] as IntakeRecord[]; } }
 function slug(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "record"; }
 function cleanName(value: string) { return value.replace(/^[-*•#\d.\s]+/, "").replace(/\s+/g, " ").trim(); }
 function normalizeStateCode(value?: string) { const code = String(value ?? "").trim().toUpperCase(); return /^[A-Z]{2}$/.test(code) ? code : undefined; }

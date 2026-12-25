@@ -1,7 +1,8 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const rosterDir = resolve(process.cwd(), "..", "data", "rosters");
+const rosterDir = platformDataPath("rosters");
 
 function readJson<T>(fileName: string, fallback: T): T {
   try {

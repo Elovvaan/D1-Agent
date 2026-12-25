@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -8,7 +9,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { D1Role } from "@d1/shared";
 
-const sessionDir = resolve(process.cwd(), "..", "data", "session");
+const sessionDir = platformDataPath("session");
 const usersPath = resolve(sessionDir, "users.json");
 const currentUserPath = resolve(sessionDir, "current-user.json");
 const roles = new Set<D1Role>(["athlete", "coach", "recruiter", "media_partner", "admin"]);

@@ -1,4 +1,6 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
+import { requireOperator } from "@/lib/operator-session";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -22,7 +24,7 @@ async function savePageAsset(formData: FormData, fileKey: string, fallbackKey: s
   const isVideo = kind === "video";
   if (isVideo && !uploaded.type.startsWith("video/")) return fallback;
   if (!isVideo && !uploaded.type.startsWith("image/")) return fallback;
-  const dir = resolve(process.cwd(), "..", "data", "user-state", "uploads");
+  const dir = platformDataPath("user-state", "uploads");
   await mkdir(dir, { recursive: true });
   const safeName = `${ownerKey}-${kind}-${Date.now()}-${cleanFileName(uploaded.name)}`;
   await writeFile(resolve(dir, safeName), Buffer.from(await uploaded.arrayBuffer()));
@@ -43,6 +45,8 @@ function parseInlineEdits(raw: string) {
 function firstValue(edits: Record<string, string>, words: string[]) { for (const [key, entry] of Object.entries(edits)) if (words.some((word) => key.includes(word))) return entry; return ""; }
 
 export async function savePreviewPageProfile(formData: FormData) {
+  await requireOperator();
+
   const pageKey = value(formData, "pageKey") || "home";
   const previewPath = safePreviewPath(value(formData, "previewPath") || "/");
   const back = value(formData, "back").startsWith("/operations") ? value(formData, "back") : "/operations";
@@ -73,6 +77,8 @@ export async function savePreviewPageProfile(formData: FormData) {
 }
 
 export async function savePreviewSchoolLogo(formData: FormData) {
+  await requireOperator();
+
   const schoolId = value(formData, "schoolId");
   const previewPath = safePreviewPath(value(formData, "previewPath") || "/schools");
   const back = value(formData, "back").startsWith("/operations") ? value(formData, "back") : "/operations";
@@ -83,7 +89,7 @@ export async function savePreviewSchoolLogo(formData: FormData) {
     const uploaded = formData.get("logoFile");
     if (!(uploaded instanceof File) || uploaded.size === 0 || !uploaded.type.startsWith("image/")) redirect(`/operations/preview?path=${encodeURIComponent(previewPath)}&back=${encodeURIComponent(back)}&status=no-logo-file`);
     if (uploaded.size > PAGE_ASSET_MAX_BYTES) redirect(`/operations/preview?path=${encodeURIComponent(previewPath)}&back=${encodeURIComponent(back)}&status=logo-too-large`);
-    const dir = resolve(process.cwd(), "..", "data", "user-state", "uploads");
+    const dir = platformDataPath("user-state", "uploads");
     await mkdir(dir, { recursive: true });
     const safeName = `school-${schoolId}-logo-${Date.now()}-${cleanFileName(uploaded.name)}`;
     await writeFile(resolve(dir, safeName), Buffer.from(await uploaded.arrayBuffer()));

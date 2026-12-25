@@ -1,3 +1,4 @@
+import { validSession } from "@/lib/operator-session";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowLeft, Eye, FileText, ImageIcon, LayoutDashboard, Save, Settings, Sparkles } from "lucide-react";
@@ -6,7 +7,7 @@ import { getPageProfile } from "@/lib/data/page-profiles";
 import { savePageProfile, signInOperator } from "../../actions";
 
 const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+
 
 const editablePages = [
   { id: "home", label: "Home", path: "/" },
@@ -50,7 +51,7 @@ function SectionRail({ activePage }: { activePage: EditablePageId }) {
 
 export default async function OperationsEditorPage({ params, searchParams }: { params: Promise<{ pageKey: string }>; searchParams?: Promise<{ status?: string }> }) {
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = validSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   if (!isOperator) return <UnlockPanel />;
 
   const resolvedParams = await params;

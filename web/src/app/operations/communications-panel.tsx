@@ -1,5 +1,5 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { ExternalLink, Inbox, Mail, MessageSquare, Send } from "lucide-react";
 import { myd1SocialChannels } from "@/lib/social-channels";
 import { recordInboundMessage } from "./actions";
@@ -17,7 +17,7 @@ type InboundMessage = {
 
 function readUserState<T>(fileName: string, fallback: T): T {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", fileName);
+    const filePath = platformDataPath("user-state", fileName);
     if (!existsSync(filePath)) return fallback;
     return JSON.parse(readFileSync(filePath, "utf8")) as T;
   } catch {

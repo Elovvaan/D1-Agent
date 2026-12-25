@@ -1,4 +1,6 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
+import { requireOperator } from "@/lib/operator-session";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -33,13 +35,15 @@ async function saveStateAsset(formData: FormData, fileKey: string, fallbackKey: 
   if (!isVideo && !uploaded.type.startsWith("image/")) return fallback;
 
   const safeName = `${ownerKey}-${kind}-${Date.now()}-${cleanFileName(uploaded.name)}`;
-  const dir = resolve(process.cwd(), "..", "data", "user-state", "uploads");
+  const dir = platformDataPath("user-state", "uploads");
   await mkdir(dir, { recursive: true });
   await writeFile(resolve(dir, safeName), Buffer.from(await uploaded.arrayBuffer()));
   return `/api/uploads/${safeName}`;
 }
 
 export async function saveStateProfileV2(formData: FormData) {
+  await requireOperator();
+
   const stateCode = value(formData, "stateCode").toUpperCase();
   if (!stateCode) redirect("/operations?status=missing-state");
 

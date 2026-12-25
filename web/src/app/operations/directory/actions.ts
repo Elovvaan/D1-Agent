@@ -1,4 +1,5 @@
 "use server";
+import { requireOperator } from "@/lib/operator-session";
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -17,6 +18,8 @@ function normalizeStateCode(value: string) {
 }
 
 export async function saveOperatorSchool(formData: FormData) {
+  await requireOperator();
+
   const stateCode = normalizeStateCode(value(formData, "stateCode"));
   const name = value(formData, "name");
   const now = new Date().toISOString();

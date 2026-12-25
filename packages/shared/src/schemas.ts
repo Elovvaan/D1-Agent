@@ -54,7 +54,7 @@ export const gameContextSchema = z.object({
     team: z.enum(["home", "away"])
   })),
   coaches: z.array(z.object({ fullName: z.string(), role: z.string(), team: z.enum(["home", "away"]) })),
-  history: z.record(z.unknown()).default({}),
+  history: z.record(z.string(), z.unknown()).default({}),
   knownStarters: z.array(z.string()).default([])
 });
 
@@ -72,7 +72,7 @@ export const opportunitySchema = z.object({
     "new_match",
     "coach_open"
   ]),
-  payload: z.record(z.unknown()),
+  payload: z.record(z.string(), z.unknown()),
   rationale: z.string(),
   actionType: z.string().nullable(),
   relevance: z.number(),
@@ -97,7 +97,7 @@ export const timelineEventSchema = z.object({
   ]),
   refType: z.string().nullable(),
   refId: z.string().uuid().nullable(),
-  payload: z.record(z.unknown()).default({})
+  payload: z.record(z.string(), z.unknown()).default({})
 });
 
 export const agentActionSchema = z.object({
@@ -114,7 +114,7 @@ export const agentActionSchema = z.object({
     "explain"
   ]),
   status: z.enum(["queued", "completed", "failed", "blocked"]),
-  input: z.record(z.unknown()),
-  output: z.record(z.unknown()).default({}),
+  input: z.record(z.string(), z.unknown()),
+  output: z.record(z.string(), z.unknown()).default({}),
   requiresApproval: z.boolean()
 });

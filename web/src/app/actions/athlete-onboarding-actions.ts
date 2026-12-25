@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -13,7 +14,7 @@ function value(formData: FormData, key: string) {
 
 async function writeOnboardingAction(step: string, payload: Record<string, string>) {
   const id = `athlete-onboarding-${step}-${randomUUID()}`;
-  const dir = resolve(process.cwd(), "..", "data", "athlete-onboarding");
+  const dir = platformDataPath("athlete-onboarding");
   await mkdir(dir, { recursive: true });
   await writeFile(
     resolve(dir, `${id}.json`),
@@ -31,7 +32,7 @@ async function readJsonFile<T>(filePath: string, fallback: T): Promise<T> {
 }
 
 async function persistProgression(level: ProgressionLevel, note: string) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = resolve(dir, "profile.json");
   await mkdir(dir, { recursive: true });
   const existing = await readJsonFile<Record<string, unknown>>(filePath, {});

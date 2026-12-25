@@ -1,9 +1,10 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { DiscoveredLink, DiscoveredSource, SchoolDiscoveryType, SchoolImportSession } from "@d1/shared";
 
-const schoolImportsDir = resolve(process.cwd(), "..", "data", "school-imports");
-const publicSourceRegistryPath = resolve(process.cwd(), "..", "data", "sources", "public-sources.json");
+const schoolImportsDir = platformDataPath("school-imports");
+const publicSourceRegistryPath = platformDataPath("sources", "public-sources.json");
 
 export type PublicSourceRegistryEntry = {
   source_name: string;

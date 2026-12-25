@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
@@ -19,9 +20,9 @@ import type {
   SchoolImportSession
 } from "@d1/shared";
 
-const schoolImportsDir = resolve(process.cwd(), "..", "data", "school-imports");
-const publicImportsDir = resolve(process.cwd(), "..", "data", "imports");
-const operatorDir = resolve(process.cwd(), "..", "data", "operator");
+const schoolImportsDir = platformDataPath("school-imports");
+const publicImportsDir = platformDataPath("imports");
+const operatorDir = platformDataPath("operator");
 const operatorUploadDir = resolve(process.cwd(), "public", "operator-uploads");
 
 function value(formData: FormData, key: string) {

@@ -1,8 +1,8 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import type { NextRequest } from "next/server";
 import { NextResponse } from "next/server";
 import type { D1Role } from "@d1/shared";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { canAccessRoute, getRoleHome } from "@/lib/data/services";
 
 const roles = new Set<D1Role>(["athlete", "coach", "recruiter", "media_partner", "admin"]);
@@ -45,7 +45,7 @@ function redirectToSignIn(request: NextRequest) {
 
 function publicAthleteProfileIsVisible() {
   try {
-    const profilePath = resolve(process.cwd(), "..", "data", "user-state", "profile.json");
+    const profilePath = platformDataPath("user-state", "profile.json");
     if (!existsSync(profilePath)) return false;
     const profile = JSON.parse(readFileSync(profilePath, "utf8")) as { visibility?: string };
     return profile.visibility === "public";

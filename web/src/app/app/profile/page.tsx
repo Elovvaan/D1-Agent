@@ -1,11 +1,11 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck, Camera, ShieldCheck, Star, Trophy, UserRound } from "lucide-react";
 import { competitionDivisionLabel, deriveAthleteEligibility } from "@/lib/athlete-eligibility";
 
 type SavedProfile = { athleteId?: string; fullName?: string; dateOfBirth?: string; age?: number; competitionDivision?: string; competitionDivisionLabel?: string; verifiedAthlete?: string; currentTeam?: string; activeWristbandId?: string; lastCheckIn?: string; eventsPlayed?: number; weighIns?: number; championships?: number };
-function readProfile() { try { const filePath = resolve(process.cwd(), "..", "data", "user-state", "profile.json"); if (!existsSync(filePath)) return {} as SavedProfile; return JSON.parse(readFileSync(filePath, "utf8")) as SavedProfile; } catch { return {} as SavedProfile; } }
+function readProfile() { try { const filePath = platformDataPath("user-state", "profile.json"); if (!existsSync(filePath)) return {} as SavedProfile; return JSON.parse(readFileSync(filePath, "utf8")) as SavedProfile; } catch { return {} as SavedProfile; } }
 function statusLine(value?: string | number) { return value === undefined || value === "" ? "Not set" : String(value); }
 
 export default function AppProfilePage() {

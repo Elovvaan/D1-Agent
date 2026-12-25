@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { createHash, createHmac, randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -44,7 +45,7 @@ function cleanFileName(fileName: string) {
 }
 
 function userStatePath(fileName: string) {
-  return resolve(process.cwd(), "..", "data", "user-state", fileName);
+  return platformDataPath("user-state", fileName);
 }
 
 function value(formData: FormData, key: string) {
@@ -153,7 +154,7 @@ async function readRoleWorkspaceFile() {
 }
 
 async function writeRoleWorkspace(role: string, updates: Record<string, unknown>) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   await mkdir(dir, { recursive: true });
   const { filePath, existing } = await readRoleWorkspaceFile();
   const currentRoleState = existing[role] ?? {};

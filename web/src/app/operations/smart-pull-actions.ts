@@ -1,4 +1,5 @@
 "use server";
+import { requireOperator } from "@/lib/operator-session";
 
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -12,6 +13,8 @@ function value(formData: FormData, key: string) {
 }
 
 export async function runSmartPull(formData: FormData) {
+  await requireOperator();
+
   const state = value(formData, "smartPullState");
   const sportRaw = value(formData, "smartPullSport");
   const sport = sportRaw && sportRaw !== "All Sports" ? sportRaw.toLowerCase() : "";

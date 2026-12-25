@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { Award, BookOpen, CheckCircle2, Film, ShieldCheck, Users } from "lucide-react";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { saveSupportingDocument, saveTranscriptUpload } from "@/app/actions/public-profile-actions";
 import { AppShell } from "@/components/app-shell";
 import { Badge, Button, Card, ObjectList, PageHeader, SectionTitle, StatCard, Timeline } from "@/components/design-system";
@@ -15,7 +15,7 @@ const statusCopy: Record<string, string> = {
 
 function readSavedDocuments() {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "documents.json");
+    const filePath = platformDataPath("user-state", "documents.json");
     if (!existsSync(filePath)) return {};
     return JSON.parse(readFileSync(filePath, "utf8")) as { transcript?: { name: string; url: string; uploadedAt: string } };
   } catch {

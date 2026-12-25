@@ -67,3 +67,5 @@ export default async function MobileAppHomePage() {
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";

@@ -99,3 +99,5 @@ export default function EventsPage() {
     </PublicSiteShell>
   );
 }
+
+export const dynamic = "force-dynamic";

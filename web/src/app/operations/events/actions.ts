@@ -1,4 +1,5 @@
 "use server";
+import { requireOperator } from "@/lib/operator-session";
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
@@ -91,6 +92,8 @@ function eventPayload(formData: FormData, fallbackStatus?: string) {
 }
 
 export async function saveLockedInEvent(formData: FormData) {
+  await requireOperator();
+
   const payload = eventPayload(formData);
   await appendUserState(LOCKED_IN_EVENTS_FILE, payload, 1000);
   revalidatePath("/operations/events");
@@ -101,6 +104,8 @@ export async function saveLockedInEvent(formData: FormData) {
 }
 
 export async function publishLockedInEvent(formData: FormData) {
+  await requireOperator();
+
   const payload = eventPayload(formData, "published");
   await appendUserState(LOCKED_IN_EVENTS_FILE, { ...payload, status: "published" }, 1000);
   revalidatePath("/operations/events");
@@ -111,6 +116,8 @@ export async function publishLockedInEvent(formData: FormData) {
 }
 
 export async function archiveLockedInEvent(formData: FormData) {
+  await requireOperator();
+
   const id = value(formData, "eventId");
   if (!id) redirect("/operations/events?status=missing-event");
   await appendUserState(LOCKED_IN_EVENTS_FILE, { id, status: "archived", updatedAt: new Date().toISOString() }, 1000);
@@ -122,6 +129,8 @@ export async function archiveLockedInEvent(formData: FormData) {
 }
 
 export async function duplicateLockedInEvent(formData: FormData) {
+  await requireOperator();
+
   const payload = eventPayload(formData, "draft");
   const id = `locked-event-${randomUUID()}`;
   await appendUserState(LOCKED_IN_EVENTS_FILE, { ...payload, id, title: `${payload.title || "Untitled Event"} Copy`, status: "draft", updatedAt: new Date().toISOString() }, 1000);

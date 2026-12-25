@@ -1,4 +1,6 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
+import { requireOperator } from "@/lib/operator-session";
 
 import { createHash, createHmac } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -44,7 +46,7 @@ function slug(value: string) {
 }
 
 async function readGames() {
-  const filePath = resolve(process.cwd(), "..", "data", "user-state", "games.json");
+  const filePath = platformDataPath("user-state", "games.json");
   try {
     return JSON.parse(await readFile(filePath, "utf8")) as { items?: GameRecord[] };
   } catch {
@@ -109,13 +111,15 @@ async function saveUpload(file: File | null, ownerKey: string, kind: "thumbnail"
   const safeName = `${ownerKey}-${kind}-${Date.now()}-${cleanFileName(file.name)}`;
   if (hasRailwayR2Config()) return saveRailwayR2Upload(file, safeName);
 
-  const dir = resolve(process.cwd(), "..", "data", "user-state", "uploads");
+  const dir = platformDataPath("user-state", "uploads");
   await mkdir(dir, { recursive: true });
   await writeFile(resolve(dir, safeName), Buffer.from(await file.arrayBuffer()));
   return `/api/uploads/${safeName}`;
 }
 
 export async function saveGameIntake(formData: FormData) {
+  await requireOperator();
+
   const state = value(formData, "state").toUpperCase();
   const sport = value(formData, "sport");
   const homeTeam = value(formData, "homeTeam");
@@ -152,7 +156,7 @@ export async function saveGameIntake(formData: FormData) {
     updatedAt: now
   };
 
-  const root = resolve(process.cwd(), "..", "data", "user-state");
+  const root = platformDataPath("user-state");
   await mkdir(root, { recursive: true });
   const existing = await readGames();
   await writeFile(resolve(root, "games.json"), `${JSON.stringify({ items: [record, ...(existing.items ?? [])] }, null, 2)}\n`, "utf8");

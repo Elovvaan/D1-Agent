@@ -1,3 +1,4 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -45,8 +46,8 @@ export type DirectoryGraphNode = {
 export type DirectoryGraphEdge = { fromType: DirectoryEntityType; fromId: string; toType: DirectoryEntityType; toId: string; relation: string; confidence: number; reviewStatus: ReviewStatus };
 export type DirectoryGraph = { nodes: DirectoryGraphNode[]; edges: DirectoryGraphEdge[]; sports: string[]; seasons: string[]; affiliations: DirectoryGraphEdge[] };
 
-const importsDir = resolve(process.cwd(), "..", "data", "imports");
-const sourceRegistryPath = resolve(process.cwd(), "..", "data", "sources", "public-sources.json");
+const importsDir = platformDataPath("imports");
+const sourceRegistryPath = platformDataPath("sources", "public-sources.json");
 
 function slug(value: string) { return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "unknown"; }
 function readImportRuns(): ImportRun[] { try { if (!existsSync(importsDir)) return []; return readdirSync(importsDir).filter((file) => file.endsWith(".json")).map((file) => JSON.parse(readFileSync(join(importsDir, file), "utf8")) as ImportRun).sort((a, b) => Date.parse(b.fetchedAt) - Date.parse(a.fetchedAt)); } catch { return []; } }

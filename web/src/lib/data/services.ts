@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import type { AgentIntentContext, AthleteBrandProfile, AthleteHeroMedia, AthleteProfile, CalendarEvent, CollegeMatch, CommandCenterData, D1Role, Film, Game, Highlight, MatchStage, MissionItem, ProgressionLevel, SocialPlatform, StatLine, TimelineState, TrustScore } from "@d1/shared";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { agentService } from "@/lib/services/agent-service";
 import { opportunityEngine } from "@/lib/services/opportunity-engine";
 import { getDirectoryGraph, getDirectoryGraphNode, type DirectoryGraphNode } from "@/lib/data/directory-graph";
@@ -26,7 +26,7 @@ const progressionDefinitions: Record<ProgressionLevel, ProgressionDefinition> = 
   D1: { label: "D1 Elite", stage: "Elite career management", description: "Operate at the elite level.", milestones: ["complete elite profile"] }
 };
 
-function readUserState<T>(fileName: string, fallback: T): T { try { const filePath = resolve(process.cwd(), "..", "data", "user-state", fileName); return existsSync(filePath) ? JSON.parse(readFileSync(filePath, "utf8")) as T : fallback; } catch { return fallback; } }
+function readUserState<T>(fileName: string, fallback: T): T { try { const filePath = platformDataPath("user-state", fileName); return existsSync(filePath) ? JSON.parse(readFileSync(filePath, "utf8")) as T : fallback; } catch { return fallback; } }
 export function toTitle(value: string) { return value.replace(/[_-]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase()).trim(); }
 export function getProgressionDefinition(level: ProgressionLevel) { return progressionDefinitions[level]; }
 export function determineProgressionLevelFromEducation(_input?: string): ProgressionLevel { return "B1"; }

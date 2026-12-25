@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -19,7 +20,7 @@ export async function saveWorkspacePicture(_prevState: WorkspacePhotoState, form
 
     const uploadedAt = new Date().toISOString();
     const safeName = `${workspace}-profile-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "-").replace(/-+/g, "-")}`;
-    const root = resolve(process.cwd(), "..", "data", "user-state");
+    const root = platformDataPath("user-state");
     const uploadDir = resolve(root, "uploads");
     await mkdir(uploadDir, { recursive: true });
     await writeFile(resolve(uploadDir, safeName), Buffer.from(await file.arrayBuffer()));

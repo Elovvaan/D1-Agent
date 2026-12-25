@@ -1,8 +1,8 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { deriveAthleteEligibility } from "@/lib/athlete-eligibility";
@@ -25,11 +25,11 @@ async function readJsonFile<T>(filePath: string, fallback: T): Promise<T> {
 }
 
 function userStatePath(fileName: string) {
-  return resolve(process.cwd(), "..", "data", "user-state", fileName);
+  return platformDataPath("user-state", fileName);
 }
 
 export async function saveAthleteProfileDetails(formData: FormData) {
-  const dir = resolve(process.cwd(), "..", "data", "user-state");
+  const dir = platformDataPath("user-state");
   const filePath = userStatePath("profile.json");
   let status = "profile-saved";
 

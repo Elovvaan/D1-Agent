@@ -1,5 +1,5 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 
 export type PublishedGame = {
   id: string; state: string; sport: string; homeTeam: string; awayTeam: string; school?: string; venue?: string;
@@ -8,7 +8,7 @@ export type PublishedGame = {
 
 export function getPublishedGames(destination: string) {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "games.json");
+    const filePath = platformDataPath("user-state", "games.json");
     if (!existsSync(filePath)) return [] as PublishedGame[];
     const data = JSON.parse(readFileSync(filePath, "utf8")) as { items?: PublishedGame[] };
     return (data.items ?? []).filter((game) => destination === "games" || (game.publishTo ?? []).includes(destination));

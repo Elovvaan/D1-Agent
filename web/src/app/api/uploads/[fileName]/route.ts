@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { NextResponse } from "next/server";
 
 const allowedExtensions: Record<string, string> = {
@@ -29,7 +29,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ fil
   const safeName = cleanFileName(fileName);
   if (!safeName || safeName !== fileName) return new NextResponse("Not found", { status: 404 });
 
-  const filePath = resolve(process.cwd(), "..", "data", "user-state", "uploads", safeName);
+  const filePath = platformDataPath("user-state", "uploads", safeName);
   if (!existsSync(filePath)) return new NextResponse("Not found", { status: 404 });
 
   const body = await readFile(filePath);

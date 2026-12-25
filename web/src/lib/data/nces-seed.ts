@@ -1,5 +1,5 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { ncesCcdAdapter } from "./adapters/nces-ccd-adapter";
 import type { CanonicalProposal, RawInput } from "./adapters/types";
 import type { PublicDirectoryResult } from "./services";
@@ -26,7 +26,7 @@ function schoolHref(name: string, state: string) {
 
 function readRuntimeSchools() {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "nces-schools.json");
+    const filePath = platformDataPath("user-state", "nces-schools.json");
     if (!existsSync(filePath)) return [] as RuntimeNcesSchool[];
     const data = JSON.parse(readFileSync(filePath, "utf8")) as { items?: RuntimeNcesSchool[] };
     return Array.isArray(data.items) ? data.items : [];

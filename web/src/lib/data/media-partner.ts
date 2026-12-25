@@ -1,9 +1,10 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { MediaPartnerProfile, MediaPartnerSubmission } from "@d1/shared";
 import { defaultAthleteId } from "./services";
 
-const mediaPartnerDir = resolve(process.cwd(), "..", "data", "media-partner");
+const mediaPartnerDir = platformDataPath("media-partner");
 
 function readJsonFiles<T>(prefix: string) {
   if (!existsSync(mediaPartnerDir)) return [];

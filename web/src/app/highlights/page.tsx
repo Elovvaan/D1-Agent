@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { Download, PlayCircle, Scissors, Share2, Sparkles } from "lucide-react";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { recordUnavailableAction, saveHighlightUpload } from "@/app/actions/public-profile-actions";
 import { AppShell } from "@/components/app-shell";
 import { Badge, Button, Card, PageHeader, SectionTitle } from "@/components/design-system";
@@ -8,7 +8,7 @@ import { getHighlights } from "@/lib/data/services";
 
 function readUploads() {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "uploads.json");
+    const filePath = platformDataPath("user-state", "uploads.json");
     if (!existsSync(filePath)) {
       return { highlights: [] as Array<{ title: string; name: string; url: string; uploadedAt: string }> };
     }

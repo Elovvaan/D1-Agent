@@ -1,8 +1,9 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import type { ContentPublicationRecord, MediaReviewQueueItem, OperatorFieldNote, OperatorMediaUpload, OperatorStatReport } from "@d1/shared";
 
-const operatorDir = resolve(process.cwd(), "..", "data", "operator");
+const operatorDir = platformDataPath("operator");
 
 function readJsonFiles<T>(prefix: string) {
   if (!existsSync(operatorDir)) return [];

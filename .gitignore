@@ -8,3 +8,13 @@ __pycache__
 .env.local
 *.pyc
 *.tsbuildinfo
+
+/data/user-state/
+/data/public-actions/
+.env.*.local
+
+/data/session/
+/data/operator/
+/data/athlete-onboarding/
+/data/media-partner/
+/data/public-profile-actions/

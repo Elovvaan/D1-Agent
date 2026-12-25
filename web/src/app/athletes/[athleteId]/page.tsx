@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import type { Metadata } from "next";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { Bookmark, Film, Mail, PlayCircle, Search, Share2, ShieldCheck, Star, UserRound } from "lucide-react";
 import { recordRecruiterInterest } from "@/app/actions/public-profile-actions";
 import { brandConfig, publicProfileUrl } from "@/lib/domain-config";
@@ -32,7 +32,7 @@ type HeroMedia = {
 
 function readJson<T>(fileName: string, fallback: T): T {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", fileName);
+    const filePath = platformDataPath("user-state", fileName);
     if (!existsSync(filePath)) return fallback;
     return JSON.parse(readFileSync(filePath, "utf8")) as T;
   } catch {

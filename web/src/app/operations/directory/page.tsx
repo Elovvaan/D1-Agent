@@ -1,3 +1,4 @@
+import { validSession } from "@/lib/operator-session";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight, Building2, Database, FileSpreadsheet, PlusCircle, ShieldCheck, Trophy, UserRound, Users } from "lucide-react";
@@ -8,7 +9,7 @@ import { getOperatorSchoolRecords } from "@/lib/data/operator-schools";
 import { saveOperatorSchool } from "./actions";
 
 const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+
 
 type IntakeItem = { id?: string; sourceType?: string; state?: string; stateCode?: string; school?: string; sourceName?: string; extractedCount?: number; extractedCoachCount?: number; status?: string; createdAt?: string };
 type NcesRun = { id?: string; autoSeeded?: number; status?: string; fileName?: string; createdAt?: string };
@@ -29,7 +30,7 @@ function Field({ label, name, placeholder }: { label: string; name: string; plac
 export default async function OperationsDirectoryPage({ searchParams }: { searchParams?: Promise<{ state?: string; status?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = validSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   const states = getPublicSchoolHierarchy();
   const intake = readItems<IntakeItem>("operator-data-intake.json");
   const ncesRuns = readItems<NcesRun>("operator-nces-runs.json");

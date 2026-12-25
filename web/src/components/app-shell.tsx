@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import Link from "next/link";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { Bell, BrainCircuit, Calendar, ChevronDown, Clapperboard, CreditCard, Crown, Inbox, LineChart, Medal, MessageSquare, Radio, Search, Settings, ShieldCheck, Target, Upload, UserRound } from "lucide-react";
 import { Badge } from "./design-system";
 import { StoredAvatar } from "./stored-avatar";
@@ -25,9 +25,9 @@ const navItems = [
 
 function getPersistedProfile(): { fullName?: string; classYear?: number; primaryPosition?: string; jerseyNumber?: string; avatarUrl?: string; avatarUpdatedAt?: string; role?: string } {
   try {
-    const sessionPath = resolve(process.cwd(), "..", "data", "session", "current-user.json");
+    const sessionPath = platformDataPath("session", "current-user.json");
     const session = existsSync(sessionPath) ? JSON.parse(readFileSync(sessionPath, "utf8")) as { fullName?: string; role?: string } : {};
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "profile.json");
+    const filePath = platformDataPath("user-state", "profile.json");
     if (!existsSync(filePath)) return session;
     const profile = JSON.parse(readFileSync(filePath, "utf8")) as { fullName?: string; classYear?: number; primaryPosition?: string; jerseyNumber?: string; avatarUrl?: string; avatarUpdatedAt?: string };
     return { ...profile, fullName: session.fullName ?? profile.fullName, role: session.role };

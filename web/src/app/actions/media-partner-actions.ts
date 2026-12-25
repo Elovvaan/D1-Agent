@@ -1,4 +1,5 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { randomUUID } from "node:crypto";
 import { existsSync } from "node:fs";
@@ -9,7 +10,7 @@ import { redirect } from "next/navigation";
 import type { MediaPartnerProfile, MediaPartnerSubmission } from "@d1/shared";
 import { defaultAthleteId } from "@/lib/data/services";
 
-const mediaPartnerDir = resolve(process.cwd(), "..", "data", "media-partner");
+const mediaPartnerDir = platformDataPath("media-partner");
 const uploadDir = resolve(process.cwd(), "public", "media-partner-uploads");
 
 function value(formData: FormData, key: string) {

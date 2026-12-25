@@ -1,7 +1,7 @@
 "use server";
+import { platformDataPath } from "@/lib/data/platform-storage";
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { resolve } from "node:path";
 import { revalidatePath } from "next/cache";
 
 export type ProfilePictureActionState = {
@@ -13,11 +13,11 @@ export type ProfilePictureActionState = {
 const PROFILE_PICTURE_MAX_BYTES = 5 * 1024 * 1024;
 
 function userStatePath(fileName: string) {
-  return resolve(process.cwd(), "..", "data", "user-state", fileName);
+  return platformDataPath("user-state", fileName);
 }
 
 function uploadPath(fileName: string) {
-  return resolve(process.cwd(), "..", "data", "user-state", "uploads", fileName);
+  return platformDataPath("user-state", "uploads", fileName);
 }
 
 function cleanFileName(fileName: string) {
@@ -41,8 +41,8 @@ export async function savePersistentProfilePicture(_prevState: ProfilePictureAct
 
     const uploadedAt = new Date().toISOString();
     const safeName = `profile-picture-${Date.now()}-${cleanFileName(file.name)}`;
-    const uploadsDir = resolve(process.cwd(), "..", "data", "user-state", "uploads");
-    const profileDir = resolve(process.cwd(), "..", "data", "user-state");
+    const uploadsDir = platformDataPath("user-state", "uploads");
+    const profileDir = platformDataPath("user-state");
     await mkdir(uploadsDir, { recursive: true });
     await mkdir(profileDir, { recursive: true });
     await writeFile(uploadPath(safeName), Buffer.from(await file.arrayBuffer()));

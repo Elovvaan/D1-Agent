@@ -1,3 +1,4 @@
+import { validSession } from "@/lib/operator-session";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { CalendarDays, Film, Save, Trophy } from "lucide-react";
@@ -5,7 +6,7 @@ import { GameIntakeForm } from "@/components/operations/game-intake-form";
 import { signInOperator } from "../actions";
 
 const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+
 
 function UnlockPanel() {
   return <main className="min-h-screen bg-[#061331] px-6 py-10 text-white"><div className="mx-auto max-w-xl rounded-[34px] border border-white/10 bg-[#0A1A3F] p-6"><p className="text-xs font-black uppercase tracking-[0.24em] text-[#F2C200]">MyD1 Private Back Window</p><h1 className="mt-3 text-4xl font-black">Unlock Operations</h1><form action={signInOperator} className="mt-6 grid gap-3"><input className="min-h-12 rounded-2xl bg-white px-4 text-sm font-black text-[#061331] outline-none" name="accessCode" placeholder="Operator access code" type="password" /><button className="min-h-12 rounded-2xl bg-[#F2C200] px-5 text-sm font-black text-[#061331]" type="submit">Unlock Operations</button></form></div></main>;
@@ -14,7 +15,7 @@ function UnlockPanel() {
 export default async function OperationsGamesPage({ searchParams }: { searchParams?: Promise<{ status?: string; game?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = validSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   if (!isOperator) return <UnlockPanel />;
 
   return (

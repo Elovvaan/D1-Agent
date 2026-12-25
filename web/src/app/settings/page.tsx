@@ -1,6 +1,6 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { Bell, LockKeyhole, LogOut, Mail, ShieldCheck } from "lucide-react";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { recordUnavailableAction, saveAccountPreferences } from "@/app/actions/public-profile-actions";
 import { signOutUser } from "@/app/actions/auth-actions";
 import { AppShell } from "@/components/app-shell";
@@ -22,7 +22,7 @@ const statusCopy: Record<string, string> = {
 
 function readAccountSettings(): AccountSettings {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "account-settings.json");
+    const filePath = platformDataPath("user-state", "account-settings.json");
     if (!existsSync(filePath)) return {};
     return JSON.parse(readFileSync(filePath, "utf8")) as AccountSettings;
   } catch {

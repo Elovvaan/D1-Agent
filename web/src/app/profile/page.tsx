@@ -1,5 +1,5 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { saveAthleteProfileDetails } from "@/app/actions/athlete-profile-actions";
 import { AppShell } from "@/components/app-shell";
 import { Button, Card, SectionTitle } from "@/components/design-system";
@@ -17,7 +17,7 @@ export const revalidate = 0;
 type SavedProfile = { athleteId?: string; fullName?: string; dateOfBirth?: string; age?: number; competitionDivision?: string; competitionDivisionLabel?: string; verifiedAthlete?: string; currentTeam?: string; activeWristbandId?: string; lastCheckIn?: string; eventsPlayed?: number; weighIns?: number; wins?: number; championships?: number; sport?: string; primaryPosition?: string; secondaryPosition?: string; jerseyNumber?: string; schoolName?: string; classYear?: number; hometown?: string; bio?: string; avatarUrl?: string; avatarUpdatedAt?: string; skills?: string[] };
 type Session = { fullName?: string };
 
-function readJson<T>(parts: string[], fallback: T): T { try { const p = resolve(process.cwd(), "..", ...parts); if (!existsSync(p)) return fallback; return JSON.parse(readFileSync(p, "utf8")) as T; } catch { return fallback; } }
+function readJson<T>(parts: string[], fallback: T): T { try { const p = platformDataPath(...parts.slice(1)); if (!existsSync(p)) return fallback; return JSON.parse(readFileSync(p, "utf8")) as T; } catch { return fallback; } }
 function text(v?: string | number) { return v === undefined || v === null ? "" : String(v); }
 function initials(name: string) { return name.split(" ").map((p) => p[0]).join("").slice(0, 2).toUpperCase(); }
 function cacheSafeUrl(url?: string, version?: string) { if (!url) return ""; return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(version || "current")}`; }

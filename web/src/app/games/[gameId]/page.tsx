@@ -1,5 +1,5 @@
+import { platformDataPath } from "@/lib/data/platform-storage";
 import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { CalendarDays, Film, MapPin, Trophy } from "lucide-react";
 import { PublicSiteShell } from "@/components/public-site-shell";
 
@@ -27,7 +27,7 @@ type GameRecord = {
 
 function readGames() {
   try {
-    const filePath = resolve(process.cwd(), "..", "data", "user-state", "games.json");
+    const filePath = platformDataPath("user-state", "games.json");
     if (!existsSync(filePath)) return [] as GameRecord[];
     const data = JSON.parse(readFileSync(filePath, "utf8")) as { items?: GameRecord[] };
     return data.items ?? [];
