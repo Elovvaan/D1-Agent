@@ -5,8 +5,7 @@ import { readJsonSync, userStatePath } from "@/lib/data/platform-storage";
 import { ingestNcesCcdCsv } from "../actions";
 import { syncNcesCcdFromSource } from "../nces-sync-actions";
 
-const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+import { OPERATOR_COOKIE, verifyOperatorSession } from "@/lib/data/operator-session";
 
 type NcesRun = { id: string; fileName?: string; sourceUrl?: string; proposalCount?: number; autoSeeded?: number; status?: string; detection?: { confidence?: number } };
 
@@ -17,7 +16,7 @@ function readRuns() {
 export default async function NcesOperationsPage({ searchParams }: { searchParams?: Promise<{ status?: string; count?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   const runs = readRuns();
   if (!isOperator) return <main className="min-h-screen bg-[#061331] p-8 text-white"><Link className="rounded-2xl bg-[#F2C200] px-5 py-3 text-sm font-black text-[#061331]" href="/operations">Unlock Operations</Link></main>;
   return (

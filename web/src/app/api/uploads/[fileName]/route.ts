@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { operatorUploadsPath } from "@/lib/data/platform-storage";
 import { NextResponse } from "next/server";
 
 const allowedExtensions: Record<string, string> = {
@@ -27,15 +27,18 @@ function contentTypeFor(fileName: string) {
 export async function GET(_request: Request, { params }: { params: Promise<{ fileName: string }> }) {
   const { fileName } = await params;
   const safeName = cleanFileName(fileName);
-  if (!safeName || safeName !== fileName) return new NextResponse("Not found", { status: 404 });
+  if (!safeName || safeName !== fileName || safeName === "." || safeName === "..") {
+    return new NextResponse("Not found", { status: 404 });
+  }
 
-  const filePath = resolve(process.cwd(), "..", "data", "user-state", "uploads", safeName);
+  const filePath = operatorUploadsPath(safeName);
   if (!existsSync(filePath)) return new NextResponse("Not found", { status: 404 });
 
   const body = await readFile(filePath);
   return new NextResponse(body, {
     headers: {
       "Content-Type": contentTypeFor(safeName),
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "no-store"
     }
   });

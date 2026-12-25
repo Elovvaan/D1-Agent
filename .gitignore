@@ -8,3 +8,4 @@ __pycache__
 .env.local
 *.pyc
 *.tsbuildinfo
+/data/user-state/local-operator-code.txt

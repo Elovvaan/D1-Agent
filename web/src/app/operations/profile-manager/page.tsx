@@ -7,13 +7,12 @@ import { getStateProfile } from "@/lib/data/state-profiles";
 import { getSchoolProfile } from "@/lib/data/school-profiles";
 import { saveSchoolProfile, saveStateProfile } from "../actions";
 
-const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+import { OPERATOR_COOKIE, verifyOperatorSession } from "@/lib/data/operator-session";
 
 export default async function ProfileManagerPage({ searchParams }: { searchParams?: Promise<{ state?: string; school?: string; status?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   const states = getPublicSchoolHierarchy();
   const selectedState = states.find((state) => state.code.toLowerCase() === (params.state ?? "").toLowerCase()) ?? states[0];
   const profile = selectedState ? getStateProfile(selectedState.code) : undefined;

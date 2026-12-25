@@ -5,8 +5,7 @@ import { readJsonSync, userStatePath } from "@/lib/data/platform-storage";
 import { signInOperator } from "../actions";
 import { archiveLockedInEvent, duplicateLockedInEvent, publishLockedInEvent, saveLockedInEvent } from "./actions";
 
-const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+import { OPERATOR_COOKIE, verifyOperatorSession } from "@/lib/data/operator-session";
 
 type EventStatus = "draft" | "published" | "live" | "completed" | "closed" | "archived";
 
@@ -119,7 +118,7 @@ function EventHiddenFields({ event }: { event: LockedInEvent }) {
 
 export default async function OperationsEventsPage({ searchParams }: { searchParams?: Promise<{ event?: string; status?: string }> }) {
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   if (!isOperator) return <UnlockPanel />;
 
   const params = searchParams ? await searchParams : {};

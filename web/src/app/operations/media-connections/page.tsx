@@ -7,8 +7,7 @@ import { queueMediaImport, reviewMediaItem } from "@/app/actions/media-connectio
 import { getConnectedMediaDashboard } from "@/lib/services/media-agent-service";
 import { signInOperator } from "../actions";
 
-const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+import { OPERATOR_COOKIE, verifyOperatorSession } from "@/lib/data/operator-session";
 
 function UnlockPanel() {
   return <main className="min-h-screen bg-[#061331] px-6 py-10 text-white"><div className="mx-auto max-w-xl rounded-[34px] border border-white/10 bg-[#0A1A3F] p-6"><p className="text-xs font-black uppercase tracking-[0.24em] text-[#F2C200]">MyD1 Private Back Window</p><h1 className="mt-3 text-4xl font-black">Unlock Media Operations</h1><form action={signInOperator} className="mt-6 grid gap-3"><input className="min-h-12 rounded-2xl bg-white px-4 text-sm font-black text-[#061331] outline-none" name="accessCode" placeholder="Operator access code" type="password" /><button className="min-h-12 rounded-2xl bg-[#F2C200] px-5 text-sm font-black text-[#061331]" type="submit">Unlock</button></form></div></main>;
@@ -17,7 +16,7 @@ function UnlockPanel() {
 export default async function OperationsMediaConnectionsPage({ searchParams }: { searchParams?: Promise<{ status?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   if (!isOperator) return <UnlockPanel />;
   const dashboard = getConnectedMediaDashboard();
   return <main className="min-h-screen bg-[#061331] px-4 py-6 text-white sm:px-6 lg:px-8"><div className="mx-auto max-w-[1600px]"><header className="rounded-[30px] border border-white/10 bg-[#0A1A3F] p-5"><Link href="/operations" className="inline-flex items-center gap-2 text-sm font-black text-[#CAD7FF]"><ArrowLeft size={16} /> Back to Platform Management</Link><div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"><div><p className="text-xs font-black uppercase tracking-[0.24em] text-[#F2C200]">Connected Media Engine</p><h1 className="mt-2 text-4xl font-black">Media Operations</h1><p className="mt-2 max-w-3xl text-sm font-semibold leading-6 text-[#CAD7FF]">Review connected media, manual imports, and publishing decisions before anything is used publicly.</p></div><Link href="/media-connections" className="rounded-2xl bg-[#F2C200] px-5 py-3 text-sm font-black text-[#061331]">Open athlete media page</Link></div>{params.status ? <div className="mt-4 rounded-2xl border border-[#8CFF00]/30 bg-[#8CFF00]/10 px-4 py-3 text-sm font-black text-[#8CFF00]">Media operation saved.</div> : null}</header>

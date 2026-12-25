@@ -5,8 +5,7 @@ import { AssetInput } from "@/components/operations/asset-input";
 import { getPageProfile } from "@/lib/data/page-profiles";
 import { savePageProfile, signInOperator } from "../actions";
 
-const OPERATOR_COOKIE = "myd1_operator_access";
-const OPERATOR_COOKIE_VALUE = "granted";
+import { OPERATOR_COOKIE, verifyOperatorSession } from "@/lib/data/operator-session";
 
 function TextInput({ label, name, defaultValue }: { label: string; name: string; defaultValue?: string }) {
   return <label className="grid gap-2 text-sm font-black text-white"><span>{label}</span><input className="min-h-12 rounded-2xl bg-white px-4 text-sm font-black text-[#061331] outline-none" name={name} defaultValue={defaultValue ?? ""} /></label>;
@@ -19,7 +18,7 @@ function UnlockPanel() {
 export default async function MobileAppOperationsPage({ searchParams }: { searchParams?: Promise<{ status?: string }> }) {
   const params = searchParams ? await searchParams : {};
   const cookieStore = await cookies();
-  const isOperator = cookieStore.get(OPERATOR_COOKIE)?.value === OPERATOR_COOKIE_VALUE;
+  const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   if (!isOperator) return <UnlockPanel />;
   const profile = getPageProfile("app");
 

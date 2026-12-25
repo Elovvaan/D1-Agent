@@ -14,6 +14,10 @@ export function userStatePath(fileName: string) {
   return platformDataPath("user-state", fileName);
 }
 
+export function operatorUploadsPath(...parts: string[]) {
+  return platformDataPath("user-state", "uploads", ...parts);
+}
+
 export function publicActionsPath(fileName?: string) {
   return fileName ? platformDataPath("public-actions", fileName) : platformDataPath("public-actions");
 }
