@@ -1,0 +1,84 @@
+{
+  "items": [
+    {
+      "schoolId": "school-mi-ann-arbor-michigan",
+      "logoImageUrl": "/school-logos/school-mi-ann-arbor-michigan.jpeg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-beaver-beaver",
+      "logoImageUrl": "/school-logos/school-ut-beaver-beaver.jpeg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-blanding-san-juan",
+      "logoImageUrl": "/school-logos/school-ut-blanding-san-juan.png",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-delta-delta",
+      "logoImageUrl": "/school-logos/school-ut-delta-delta.jpg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-draper-corner-canyon",
+      "logoImageUrl": "/school-logos/school-ut-draper-corner-canyon.jpeg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-duchesne-duchesne",
+      "logoImageUrl": "/school-logos/school-ut-duchesne-duchesne.png",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-lehi-skyridge",
+      "logoImageUrl": "/school-logos/school-ut-lehi-skyridge.webp",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-logan-logan",
+      "logoImageUrl": "/school-logos/school-ut-logan-logan.png",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-milford-milford",
+      "logoImageUrl": "/school-logos/school-ut-milford-milford.jpg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-millville-ridgeline",
+      "logoImageUrl": "/school-logos/school-ut-millville-ridgeline.webp",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-morgan-morgan",
+      "logoImageUrl": "/school-logos/school-ut-morgan-morgan.webp",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-orem-orem",
+      "logoImageUrl": "/school-logos/school-ut-orem-orem.png",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-randolph-rich",
+      "logoImageUrl": "/school-logos/school-ut-randolph-rich.jpg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-salt-lake-city-skyline",
+      "logoImageUrl": "/school-logos/school-ut-salt-lake-city-skyline.jpeg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-salt-lake-city-utah",
+      "logoImageUrl": "/school-logos/school-ut-salt-lake-city-utah.jpg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    },
+    {
+      "schoolId": "school-ut-salt-lake-city-west",
+      "logoImageUrl": "/school-logos/school-ut-salt-lake-city-west.jpg",
+      "updatedAt": "2026-12-26T03:35:00.000Z"
+    }
+  ]
+}

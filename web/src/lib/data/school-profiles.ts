@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { readJsonSync, userStatePath } from "@/lib/data/platform-storage";
+import { resolve } from "node:path";
 
 export type SchoolProfile = {
   schoolId: string;
@@ -14,6 +15,11 @@ export const getSchoolProfiles = cache(() => {
   for (const profile of stored) {
     if (!profile.schoolId) continue;
     if (latest.has(profile.schoolId)) continue;
+    latest.set(profile.schoolId, profile);
+  }
+  const published = readJsonSync<{ items?: SchoolProfile[] }>(resolve(process.cwd(), "public", "school-profiles.json"), { items: [] }).items ?? [];
+  for (const profile of published) {
+    if (!profile.schoolId) continue;
     latest.set(profile.schoolId, profile);
   }
   return latest;
