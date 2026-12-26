@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { Bookmark, Film, Mail, PlayCircle, Search, Share2, ShieldCheck, Star, UserRound } from "lucide-react";
+import { Bookmark, Film, Mail, PlayCircle, Search, ShieldCheck, Star, UserRound } from "lucide-react";
+import { PublicProfileShareControls } from "@/components/public-profile-share";
 import { recordRecruiterInterest } from "@/app/actions/public-profile-actions";
 import { brandConfig, publicProfileUrl } from "@/lib/domain-config";
 import { getDirectoryGraph } from "@/lib/data/directory-graph";
@@ -146,7 +147,7 @@ export default async function PublicAthletePage({ params }: { params: Promise<{ 
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(242,194,0,0.18),transparent_28%),linear-gradient(90deg,rgba(6,19,49,0.96),rgba(6,19,49,0.62),rgba(6,19,49,0.78))]" />
             <div className="absolute inset-0 opacity-[0.14] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:22px_22px]" />
             {hero.playerCutoutUrl ? <img src={hero.playerCutoutUrl} alt="Player cutout" className="absolute bottom-0 right-[8%] hidden h-[106%] max-h-[390px] object-contain object-bottom drop-shadow-[0_28px_42px_rgba(0,0,0,0.55)] lg:block" /> : null}
-            <div className="absolute right-5 top-5"><button className="inline-flex items-center gap-2 rounded-xl border border-white/14 bg-black/20 px-4 py-2 text-sm font-black text-white backdrop-blur"><Share2 size={16} /> Share Profile</button></div>
+            <div className="absolute right-5 top-5"><PublicProfileShareControls profileUrl={`/athletes/${encodeURIComponent(athleteId)}`} title={`${name} | MyD1`} /></div>
           </div>
 
           <div className="relative px-6 pb-6 lg:px-8">
@@ -169,7 +170,8 @@ export default async function PublicAthletePage({ params }: { params: Promise<{ 
                 <div className="mt-3 flex min-h-6 flex-wrap gap-3 text-sm font-black text-[#DDE8FF]">{identity.map((item) => <span key={item}>{item}</span>)}</div>
                 <p className="mt-5 min-h-10 max-w-2xl text-base font-semibold leading-7 text-[#C8D6FF]">{text(profile.bio)}</p>
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.07] px-4 text-sm font-black text-white transition hover:border-[#F2C200]/60" href={highlightHref || "#"}><PlayCircle size={17} /> Watch Highlight Reel</a>
+                  <a className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.07] px-4 text-sm font-black text-white transition hover:border-[#F2C200]/60" href={highlightHref || `/coverage?athlete=${encodeURIComponent(athleteId)}`}><PlayCircle size={17} /> {highlightHref ? "Watch Highlight Reel" : "View athlete coverage"}</a>
+                  {highlightHref && <a className="inline-flex min-h-11 items-center rounded-xl border border-white/14 px-4 text-sm font-black text-white" href={`/coverage?athlete=${encodeURIComponent(athleteId)}`}>More athlete coverage</a>}
                   <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/14 bg-white/[0.07] px-4 text-sm font-black text-white"><Bookmark size={17} /> Add to List</button>
                 </div>
               </div>

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createMediaConnection, recordMediaImport, recordMediaSyncRun, updateMediaReviewStatus, type MediaPlatform } from "@/lib/services/media-agent-service";
+import { requireCampaignOperator } from "@/app/operations/campaigns/access";
 
 function value(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
@@ -55,8 +56,10 @@ export async function runMediaSync(formData: FormData) {
 }
 
 export async function reviewMediaItem(formData: FormData) {
+  await requireCampaignOperator();
   const action = value(formData, "reviewAction") === "reject" ? "rejected" : "approved";
   await updateMediaReviewStatus({ reviewId: value(formData, "reviewId"), status: action, notes: value(formData, "notes") });
+  revalidatePath("/coverage");
   revalidatePath("/operations/media-connections");
   redirect(`/operations/media-connections?status=${action}`);
 }

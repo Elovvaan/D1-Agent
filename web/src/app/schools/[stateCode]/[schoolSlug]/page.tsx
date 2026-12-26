@@ -26,7 +26,7 @@ function ChannelCard({ title, icon: Icon, items, empty }: { title: string; icon:
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {items.length ? items.map((item) => (
-          <a href={item.href} key={`${title}-${item.id}-${item.href}`} className="group rounded-2xl border border-white/10 bg-[#071A43] p-4 transition hover:border-[#F2C200]/60 hover:bg-white/[0.08]">
+          <a href={item.group === "Athletes" && item.href === `/directory/player/${item.id}` ? `/athletes/${encodeURIComponent(item.id)}` : item.href} key={`${title}-${item.id}-${item.href}`} className="group rounded-2xl border border-white/10 bg-[#071A43] p-4 transition hover:border-[#F2C200]/60 hover:bg-white/[0.08]">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="truncate text-sm font-black text-white">{item.title}</div>
@@ -89,7 +89,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
               <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">{school.title}</h1>
               <p className="mt-3 max-w-3xl text-sm font-semibold leading-6 text-[#C8D6FF]">{school.detail}</p>
             </div>
-            <a href={school.href} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F2C200] px-5 text-sm font-black text-[#0A1A3F]">Open Record <ArrowRight size={16} /></a>
+            <div className="flex flex-wrap gap-2"><a className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/20 px-5 text-sm font-black text-white" href={`/coverage?school=${encodeURIComponent(school.id)}`}>School coverage</a></div><a href={school.href} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#F2C200] px-5 text-sm font-black text-[#0A1A3F]">Open Record <ArrowRight size={16} /></a>
           </div>
           <div className="grid gap-4 md:grid-cols-4">
             <div className="rounded-2xl border border-white/12 bg-white/[0.06] p-5"><Users className="text-[#F2C200]" /><div className="mt-3 text-3xl font-black">{school.teams.length}</div><p className="text-sm font-semibold text-[#C8D6FF]">Teams</p></div>

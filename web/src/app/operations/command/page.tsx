@@ -16,6 +16,8 @@ type IntakeItem = { state?: string; school?: string; extractedCount?: number; ex
 const tabs: Array<{ id: CommandTab; label: string }> = ["home", "discover", "search", "about", "schools", "sports", "games", "events", "locked-in"].map((id) => ({ id: id as CommandTab, label: id.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(" ") }));
 const tools: Array<{ label: string; href: string; detail: string; icon: LucideIcon }> = [
   { label: "Platform Home", href: "/operations", detail: "State and page workflow", icon: Home },
+  { label: "Athlete Campaigns", href: "/operations/campaigns", detail: "Sponsor briefs, athlete permissions, and deliverables", icon: FileSpreadsheet },
+  { label: "Coverage and Growth", href: "/operations/growth", detail: "Media review, coverage, and recruiting follow-ups", icon: Trophy },
   { label: "Game Intake", href: "/operations/games", detail: "Schedules, scores, film", icon: Trophy },
   { label: "Locked In Events", href: "/operations/events", detail: "Events, passes, wristbands", icon: ShieldCheck },
   { label: "AI Builder", href: "/operations?tab=locked-in", detail: "Agents and workflows", icon: Bot },

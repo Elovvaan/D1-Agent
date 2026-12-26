@@ -59,6 +59,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ gam
                 <div>
                   <div className="flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#F2C200]"><span>{game.state}</span><span>{game.sport}</span><span>{game.status}</span></div>
                   <h1 className="mt-4 text-5xl font-black tracking-tight">{game.title}</h1>
+                  <a href={`/coverage?gameId=${encodeURIComponent(game.id)}`} className="mt-3 inline-block text-sm font-black text-[#F2C200]">Game coverage</a>
                   <p className="mt-4 text-lg font-semibold text-[#C8D6FF]">{game.homeTeam} vs {game.awayTeam}</p>
                   {game.notes ? <p className="mt-5 max-w-3xl text-sm font-semibold leading-7 text-[#C8D6FF]">{game.notes}</p> : null}
                 </div>

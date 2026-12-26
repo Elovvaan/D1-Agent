@@ -9,3 +9,5 @@ __pycache__
 *.pyc
 *.tsbuildinfo
 /data/user-state/local-operator-code.txt
+/data/user-state/athlete-campaigns/
+/data/user-state/growth/

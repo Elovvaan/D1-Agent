@@ -18,6 +18,7 @@ const navItems: PublicNavItem[] = [
   { href: "/schools", label: "Schools" },
   { href: "/sports", label: "Sports" },
   { href: "/games", label: "Games" },
+  { href: "/coverage", label: "Coverage" },
   { href: "/locked-in", label: "Locked In", lockedIn: true }
 ];
 
