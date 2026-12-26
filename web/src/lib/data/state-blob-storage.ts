@@ -20,7 +20,10 @@ export async function loadStateProfile(stateCode: string): Promise<StateProfile 
   if (!Object.hasOwn(usStateNameByCode, code)) return undefined;
   if (stateBlobMode) {
     try {
-      const profile = await stateProfileStore().get(`profiles/${code}`, { type: "json" }) as StateProfile | null;
+      const profile = await Promise.race([
+        stateProfileStore().get(`profiles/${code}`, { type: "json" }) as Promise<StateProfile | null>,
+        new Promise<null>((resolveRace) => setTimeout(() => resolveRace(null), 2500)),
+      ]);
       if (profile?.stateCode === code) return profile;
     } catch {
       console.warn("State profile storage could not be read. Serving the published snapshot.");
