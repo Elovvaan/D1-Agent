@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { ArrowRight, ImageIcon, Save, Video } from "lucide-react";
 import { slug, StateRail, stateSlug } from "@/components/schools-directory-navigator";
 import { getPublicSchoolHierarchy } from "@/lib/data/public-data-engine";
-import { getStateProfile } from "@/lib/data/state-profiles";
+import { loadStateProfile } from "@/lib/data/state-blob-storage";
 import { getSchoolProfile } from "@/lib/data/school-profiles";
 import { saveSchoolProfile, saveStateProfile } from "../actions";
 
@@ -15,7 +15,7 @@ export default async function ProfileManagerPage({ searchParams }: { searchParam
   const isOperator = verifyOperatorSession(cookieStore.get(OPERATOR_COOKIE)?.value);
   const states = getPublicSchoolHierarchy();
   const selectedState = states.find((state) => state.code.toLowerCase() === (params.state ?? "").toLowerCase()) ?? states[0];
-  const profile = selectedState ? getStateProfile(selectedState.code) : undefined;
+  const profile = selectedState ? await loadStateProfile(selectedState.code) : undefined;
   const selectedSchool = selectedState?.schools.find((school) => school.id === params.school) ?? selectedState?.schools[0];
   const schoolProfile = selectedSchool ? getSchoolProfile(selectedSchool.id) : undefined;
   if (!isOperator) return <main className="min-h-screen bg-[#061331] p-8 text-white"><Link className="rounded-2xl bg-[#F2C200] px-5 py-3 text-sm font-black text-[#061331]" href="/operations">Unlock Operations</Link></main>;

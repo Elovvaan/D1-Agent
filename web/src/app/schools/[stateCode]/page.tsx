@@ -2,7 +2,9 @@ import { ArrowRight, Building2, Search, Trophy, UserRound, Users } from "lucide-
 import { PublicSiteShell } from "@/components/public-site-shell";
 import { MiniChannel, SchoolTile, StateRail, slug, stateSlug } from "@/components/schools-directory-navigator";
 import { getPublicSchoolHierarchy } from "@/lib/data/public-data-engine";
-import { getStateProfile } from "@/lib/data/state-profiles";
+import { loadStateProfile } from "@/lib/data/state-blob-storage";
+
+export const dynamic = "force-dynamic";
 
 function findState(value: string) {
   const normalized = value.toLowerCase();
@@ -16,7 +18,7 @@ export default async function StateSchoolsPage({ params }: { params: Promise<{ s
   if (!state) {
     return <PublicSiteShell variant="dark"><section className="min-h-screen bg-[#061331] px-4 py-16 text-white"><div className="mx-auto max-w-4xl rounded-[28px] border border-white/12 bg-white/[0.06] p-8 text-center"><h1 className="text-3xl font-black">State not found</h1><a className="mt-5 inline-flex rounded-xl bg-[#F2C200] px-5 py-3 text-sm font-black text-[#061331]" href="/schools">Back to Schools</a></div></section></PublicSiteShell>;
   }
-  const profile = getStateProfile(state.code);
+  const profile = await loadStateProfile(state.code);
   const selectedStateSlug = stateSlug(state);
   const teamCount = state.schools.reduce((total, school) => total + school.teams.length, 0);
   const athleteCount = state.schools.reduce((total, school) => total + school.athletes.length, 0);

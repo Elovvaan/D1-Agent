@@ -3,6 +3,7 @@ import { mkdir, rename, rm, writeFile } from "node:fs/promises";
 import { usStateNameByCode } from "@/lib/us-states";
 import { operatorUploadsPath, platformDataPath } from "./platform-storage";
 import type { StateProfile } from "./state-profiles";
+import { stateAssetPath, stateBlobMode, stateCloudPhotoLimit, stateProfileStore } from "./state-blob-storage";
 
 const types = {
   "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif",
@@ -23,6 +24,8 @@ export function stateProfilePath(code: string) {
 export async function writeStateProfile(form: FormData): Promise<StateProfile> {
   const stateCode = field(form, "stateCode", 16).toUpperCase();
   if (!Object.hasOwn(usStateNameByCode, stateCode)) throw new Error("Choose a valid state.");
+  if (process.env.MYD1_STATE_STORAGE_MODE === "readonly") throw new Error("Save State is disabled in deployment previews.");
+  const store = stateBlobMode ? stateProfileStore() : undefined;
   const created: string[] = [];
   const record: StateProfile = {
     stateCode,
@@ -45,15 +48,22 @@ export async function writeStateProfile(form: FormData): Promise<StateProfile> {
     }
     const ext = Object.hasOwn(types, selected.type) ? types[selected.type as keyof typeof types] : undefined;
     const expected = slot === "featureVideo" ? "video/" : "image/";
+    if (store && (slot === "featureVideo" || selected.size > stateCloudPhotoLimit)) {
+      throw new Error("For online saves, use images up to 1.5 MB and an existing link for video.");
+    }
     if (!ext || !selected.type.startsWith(expected) || selected.size > 25 * 1024 * 1024) {
       throw new Error("Choose a supported photo or video under 25 MB.");
     }
     const fileName = `state-${stateCode.toLowerCase()}-${slot}-${randomUUID()}.${ext}`;
+    if (store) {
+      await store.set(`assets/${fileName}`, await selected.arrayBuffer(), { onlyIfNew: true });
+      return stateAssetPath(fileName);
+    }
     const destination = operatorUploadsPath(fileName);
     await mkdir(operatorUploadsPath(), { recursive: true });
     created.push(destination);
     await writeFile(destination, Buffer.from(await selected.arrayBuffer()), { flag: "wx" });
-    return "/api/uploads/" + fileName;
+    return stateAssetPath(fileName);
   }
 
   const temporary = stateProfilePath(stateCode) + "." + randomUUID() + ".new";
@@ -61,6 +71,10 @@ export async function writeStateProfile(form: FormData): Promise<StateProfile> {
     record.coverImageUrl = await asset("coverImage");
     record.badgeImageUrl = await asset("badgeImage");
     record.featureVideoUrl = await asset("featureVideo");
+    if (store) {
+      await store.setJSON(`profiles/${stateCode}`, record);
+      return record;
+    }
     await mkdir(platformDataPath("user-state", "state-profiles"), { recursive: true });
     await writeFile(temporary, JSON.stringify(record, null, 2) + "\n", { flag: "wx" });
     await rename(temporary, stateProfilePath(stateCode));

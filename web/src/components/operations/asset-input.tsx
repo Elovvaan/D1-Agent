@@ -9,6 +9,7 @@ type AssetInputProps = {
   currentUrl?: string;
   accept: string;
   helper: string;
+  maxBytes?: number;
 };
 
 function fileFieldName(fieldName: string) {
@@ -23,10 +24,11 @@ function previewUrl(url: string) {
   return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(url)}`;
 }
 
-export function AssetInput({ label, fieldName, currentUrl, accept, helper }: AssetInputProps) {
+export function AssetInput({ label, fieldName, currentUrl, accept, helper, maxBytes }: AssetInputProps) {
   const [assetValue, setAssetValue] = useState(currentUrl ?? "");
   const [fallbackValue, setFallbackValue] = useState(currentUrl ?? "");
   const [fileName, setFileName] = useState("");
+  const [sizeError, setSizeError] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
   const isImage = assetValue.startsWith("data:image/") || Boolean(assetValue && !assetValue.match(/\.(mp4|mov|webm|m4v)$/i));
 
@@ -38,7 +40,16 @@ export function AssetInput({ label, fieldName, currentUrl, accept, helper }: Ass
   }, [currentUrl]);
 
   function handleFile(file?: File) {
+    setSizeError("");
     if (!file) return;
+    if (maxBytes && file.size > maxBytes) {
+      if (inputRef.current) inputRef.current.value = "";
+      setAssetValue(currentUrl ?? "");
+      setFallbackValue(currentUrl ?? "");
+      setFileName("");
+      setSizeError(`Choose a file up to ${maxBytes / 1024 / 1024} MB. The previous image is still selected.`);
+      return;
+    }
     if (accept.startsWith("image") && !file.type.startsWith("image/")) return;
     if (accept.startsWith("video") && !file.type.startsWith("video/")) return;
     setFileName(file.name);
@@ -49,6 +60,7 @@ export function AssetInput({ label, fieldName, currentUrl, accept, helper }: Ass
   }
 
   function clearAsset() {
+    setSizeError("");
     setAssetValue("");
     setFallbackValue("");
     setFileName("");
@@ -73,6 +85,7 @@ export function AssetInput({ label, fieldName, currentUrl, accept, helper }: Ass
             {assetValue ? <button className="inline-flex items-center gap-1 rounded-2xl border border-white/15 bg-black/30 px-4 py-2 text-xs font-black text-white" type="button" onClick={clearAsset}><X size={13} /> Clear</button> : null}
           </div>
           {fileName ? <p className="mt-2 truncate text-[11px] font-semibold text-[#8CFF00]">Selected new asset: {fileName}</p> : null}
+          {sizeError ? <p role="alert" className="mt-2 text-xs font-semibold text-[#FCA5A5]">{sizeError}</p> : null}
           {!fileName && assetValue ? <p className="mt-2 truncate text-[11px] font-semibold text-[#9DB5FF]">Current asset loaded</p> : null}
           {!fileName && !assetValue ? <p className="mt-2 text-[11px] font-semibold text-[#9DB5FF]">No asset selected. Save to clear this slot.</p> : null}
         </div>

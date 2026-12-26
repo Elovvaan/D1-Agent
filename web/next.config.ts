@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  env: {
+    MYD1_STATE_STORAGE_MODE: process.env.NETLIFY === "true"
+      ? (process.env.CONTEXT === "production" ? "blobs" : "readonly")
+      : "disk"
+  },
   outputFileTracingIncludes: {
     "/*": ["./public/state-profiles/*.json"]
   },
