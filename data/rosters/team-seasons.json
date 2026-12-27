@@ -207,5 +207,148 @@
     "level": "college",
     "source_url": "https://utahutes.com/sports/football/roster",
     "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-draper-corner-canyon-chargers-basketball_2026-27",
+    "team_id": "team-UT-draper-corner-canyon-chargers-basketball",
+    "school_id": "school-UT-draper-corner-canyon-chargers",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/draper/corner-canyon-chargers/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-lehi-skyridge-falcons-basketball_2026-27",
+    "team_id": "team-UT-lehi-skyridge-falcons-basketball",
+    "school_id": "school-UT-lehi-skyridge-falcons",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/lehi/skyridge-falcons/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-salt-lake-city-west-panthers-basketball_2026-27",
+    "team_id": "team-UT-salt-lake-city-west-panthers-basketball",
+    "school_id": "school-UT-salt-lake-city-west-panthers",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/west-panthers/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-orem-orem-tigers-basketball_2026-27",
+    "team_id": "team-UT-orem-orem-tigers-basketball",
+    "school_id": "school-UT-orem-orem-tigers",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/orem/orem-tigers/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-salt-lake-city-skyline-eagles-basketball_2026-27",
+    "team_id": "team-UT-salt-lake-city-skyline-eagles-basketball",
+    "school_id": "school-UT-salt-lake-city-skyline-eagles",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/skyline-eagles/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-millville-ridgeline-riverhawks-basketball_2026-27",
+    "team_id": "team-UT-millville-ridgeline-riverhawks-basketball",
+    "school_id": "school-UT-millville-ridgeline-riverhawks",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/millville/ridgeline-riverhawks/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-logan-logan-grizzlies-basketball_2026-27",
+    "team_id": "team-UT-logan-logan-grizzlies-basketball",
+    "school_id": "school-UT-logan-logan-grizzlies",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/logan/logan-grizzlies/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-delta-delta-rabbits-basketball_2026-27",
+    "team_id": "team-UT-delta-delta-rabbits-basketball",
+    "school_id": "school-UT-delta-delta-rabbits",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/delta/delta-rabbits/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-blanding-san-juan-broncos-basketball_2026-27",
+    "team_id": "team-UT-blanding-san-juan-broncos-basketball",
+    "school_id": "school-UT-blanding-san-juan-broncos",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/blanding/san-juan-broncos/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-duchesne-duchesne-eagles-basketball_2026-27",
+    "team_id": "team-UT-duchesne-duchesne-eagles-basketball",
+    "school_id": "school-UT-duchesne-duchesne-eagles",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/duchesne/duchesne-eagles/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-beaver-beaver-beavers-basketball_2026-27",
+    "team_id": "team-UT-beaver-beaver-beavers-basketball",
+    "school_id": "school-UT-beaver-beaver-beavers",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/beaver/beaver-beavers/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-randolph-rich-rebels-basketball_2026-27",
+    "team_id": "team-UT-randolph-rich-rebels-basketball",
+    "school_id": "school-UT-randolph-rich-rebels",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/randolph/rich-rebels/basketball/roster/",
+    "confidence": 0.85
+  },
+  {
+    "id": "TS_team-UT-milford-milford-tigers-basketball_2026-27",
+    "team_id": "team-UT-milford-milford-tigers-basketball",
+    "school_id": "school-UT-milford-milford-tigers",
+    "season_id": "2026-27",
+    "sport": "basketball",
+    "gender": "boys",
+    "level": "hs",
+    "source_url": "https://www.maxpreps.com/ut/milford/milford-tigers/basketball/roster/",
+    "confidence": 0.85
   }
 ]

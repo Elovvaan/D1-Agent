@@ -10945,5 +10945,2457 @@
       }
     ],
     "confidence": 0.9
+  },
+  {
+    "id": "RS_3f7cf9a9-54d4-461e-92e2-7e9c292c0bb9",
+    "team_season_id": "TS_team-UT-draper-corner-canyon-chargers-basketball_2026-27",
+    "import_session_id": "IS_34266cc0-f5e8-489a-bf9a-7590f2f857ae",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/draper/corner-canyon-chargers/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 17,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Ty Kozlowski",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Brayden James",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Josh Tolman",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Beckam Coon",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "4",
+        "name_raw": "King Tapusoa",
+        "position_raw": "PG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "5",
+        "name_raw": "Evan Colarusso",
+        "position_raw": "SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "10",
+        "name_raw": "Landon Mattice",
+        "position_raw": "SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "11",
+        "name_raw": "Brecken Pennington",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "12",
+        "name_raw": "Will Lattanzi",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "13",
+        "name_raw": "Paul Braithwaite",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "14",
+        "name_raw": "Logan Dorny",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "15",
+        "name_raw": "Brooklyn James",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "21",
+        "name_raw": "Locke Fisher",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "22",
+        "name_raw": "JeraMyah Burt",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "30",
+        "name_raw": "Davis Haggin",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Ian Jex",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "34",
+        "name_raw": "Khyre Dooley",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_b02dacf7-43e0-4834-9bd9-91b69618218f",
+    "team_season_id": "TS_team-UT-lehi-skyridge-falcons-basketball_2026-27",
+    "import_session_id": "IS_933a18a0-cc9e-4a55-a442-aabf00c75079",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/lehi/skyridge-falcons/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 17,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Brevin Gardner",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Koa Wallwork",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Dallin Castle",
+        "position_raw": "G",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Cooper Griffeth",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "4",
+        "name_raw": "Kade Andersen",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "5",
+        "name_raw": "Kobi Ganbold",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "11",
+        "name_raw": "Gage Brucker",
+        "position_raw": "C, PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "12",
+        "name_raw": "Ryder Pierce",
+        "position_raw": "G",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "13",
+        "name_raw": "Gabe Freeman",
+        "position_raw": "F",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "14",
+        "name_raw": "Bo Larson",
+        "position_raw": "SG, PG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "20",
+        "name_raw": "Tyson Stoddard",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "21",
+        "name_raw": "Peter Braithwaite",
+        "position_raw": "C",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "24",
+        "name_raw": "Christian Walker",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "31",
+        "name_raw": "Austen Hudson",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "33",
+        "name_raw": "Danny Islas",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "34",
+        "name_raw": "Grant Welch",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "35",
+        "name_raw": "Beckham Burgess",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_d7c374d4-47b5-4c9b-9e53-6d9028c0c16a",
+    "team_season_id": "TS_team-UT-salt-lake-city-west-panthers-basketball_2026-27",
+    "import_session_id": "IS_12871c9a-dffd-4c0c-bf64-4948b1a663ec",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/west-panthers/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 18,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Fine Vailahi",
+        "position_raw": "PF, F, C",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Noel Arostegui Romero",
+        "position_raw": "SF, PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Patrick Meister",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Jia Jia Imel",
+        "position_raw": "G, F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Pa'uatu Fonoti",
+        "position_raw": "PF, C",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "10",
+        "name_raw": "James Albertson",
+        "position_raw": "G, SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "12",
+        "name_raw": "Josiah Green",
+        "position_raw": "W, G, SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "13",
+        "name_raw": "Troy Tapusoa",
+        "position_raw": "C, F",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "14",
+        "name_raw": "James Hildebrand",
+        "position_raw": "G, PG, SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "15",
+        "name_raw": "Samiu Taukiuvea",
+        "position_raw": "PF, C",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "20",
+        "name_raw": "Xavier Leon",
+        "position_raw": "G, SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "21",
+        "name_raw": "Samanu Tua'one",
+        "position_raw": "SF, F, W",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "23",
+        "name_raw": "Mauricio Romero",
+        "position_raw": "G, PG, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "25",
+        "name_raw": "Ade Orekoya",
+        "position_raw": "G, SF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "31",
+        "name_raw": "Nathan Fox",
+        "position_raw": "SG, G, PG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Mata'aele Fa",
+        "position_raw": "C, F, PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "42",
+        "name_raw": "Amilliyon Christy",
+        "position_raw": "W, SF, SG",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "50",
+        "name_raw": "Blayden Booker",
+        "position_raw": "SF, F, W",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_24195505-6298-489e-8ba3-5a05c050e3a5",
+    "team_season_id": "TS_team-UT-orem-orem-tigers-basketball_2026-27",
+    "import_session_id": "IS_1f3aecad-7a12-413a-b512-bbe9c2340c84",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/orem/orem-tigers/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 20,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Kingston Afu",
+        "position_raw": "F, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "David Massengo",
+        "position_raw": "F, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Stuart Cruze",
+        "position_raw": "SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Kekane Manuia",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "4",
+        "name_raw": "Cooper Harris",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "5",
+        "name_raw": "Lincoln Beck",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "10",
+        "name_raw": "Boston Miller",
+        "position_raw": "PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "11",
+        "name_raw": "Mac Rasmussen",
+        "position_raw": "SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "12",
+        "name_raw": "Tanner Lewis",
+        "position_raw": "PF, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "13",
+        "name_raw": "Todd Lewis",
+        "position_raw": "PF, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "14",
+        "name_raw": "Samuel McMillan",
+        "position_raw": "PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "15",
+        "name_raw": "Makai Goo",
+        "position_raw": "SF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "20",
+        "name_raw": "Johnnie Slade",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "22",
+        "name_raw": "Ty Hanchett",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "30",
+        "name_raw": "Hudson Casteel",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Soren Rasmussen",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "33",
+        "name_raw": "Bowdy Gardner",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "40",
+        "name_raw": "Kyson Holt",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 18,
+        "jersey_raw": "50",
+        "name_raw": "Noah Seufale",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 19,
+        "jersey_raw": "55",
+        "name_raw": "Maui Tonata",
+        "position_raw": "C",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_eb6e0c12-1d95-4b3b-8e0c-867ddd66364e",
+    "team_season_id": "TS_team-UT-salt-lake-city-skyline-eagles-basketball_2026-27",
+    "import_session_id": "IS_8fe92b98-5128-43b6-9bdc-0bfd2e07a54f",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/salt-lake-city/skyline-eagles/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 20,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "1",
+        "name_raw": "Jase Bishop",
+        "position_raw": "SG, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "2",
+        "name_raw": "Thomas Sunderland",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "3",
+        "name_raw": "Timothy Hammer",
+        "position_raw": "SG, PG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "4",
+        "name_raw": "Mason Frazier",
+        "position_raw": "SG, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Taylor Fenton",
+        "position_raw": "SF, PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "10",
+        "name_raw": "Gary Lyhnakis",
+        "position_raw": "PG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "11",
+        "name_raw": "Jesse Nielsen",
+        "position_raw": "SF, PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "12",
+        "name_raw": "Jackson McIntyre",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "15",
+        "name_raw": "Miles Mercer",
+        "position_raw": "PF, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "20",
+        "name_raw": "Max Morshedzadeh",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "21",
+        "name_raw": "Ethan Patterson",
+        "position_raw": "SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "24",
+        "name_raw": "Nathan Lloyd",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "25",
+        "name_raw": "Austin Gibbs",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "30",
+        "name_raw": "Warrick Daines",
+        "position_raw": "SF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "32",
+        "name_raw": "Owen Clark",
+        "position_raw": "SG, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "33",
+        "name_raw": "Luke Sanchez",
+        "position_raw": "C, PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "40",
+        "name_raw": "Gavin Mercer",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "42",
+        "name_raw": "Westin Armstrong",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 18,
+        "jersey_raw": "44",
+        "name_raw": "Major Smith",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 19,
+        "jersey_raw": "50",
+        "name_raw": "Teo Reyes",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_a03e1b3e-1a1d-43a7-a6e0-0af7630ccf27",
+    "team_season_id": "TS_team-UT-millville-ridgeline-riverhawks-basketball_2026-27",
+    "import_session_id": "IS_57af8efa-f250-4de4-80df-28c12c29c4ef",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/millville/ridgeline-riverhawks/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 15,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Easton Boehme",
+        "position_raw": "SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Jaxon Lauritzen",
+        "position_raw": "SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Wayd Bailey",
+        "position_raw": "PG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Beckham Skinner",
+        "position_raw": "PG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "4",
+        "name_raw": "Crew Cox",
+        "position_raw": "SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "5",
+        "name_raw": "Drake Hunsaker",
+        "position_raw": "PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "10",
+        "name_raw": "Hazen Wilde",
+        "position_raw": "SF",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "11",
+        "name_raw": "Oliver Simmons",
+        "position_raw": "SG",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "12",
+        "name_raw": "Stockton Hansen",
+        "position_raw": "SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "21",
+        "name_raw": "Michael Bailey",
+        "position_raw": "PG",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "23",
+        "name_raw": "Tyson Brenchley",
+        "position_raw": "SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "24",
+        "name_raw": "Ezra Campbell",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "31",
+        "name_raw": "Grady Dustin",
+        "position_raw": "PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "35",
+        "name_raw": "Koyce Munford",
+        "position_raw": "C",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "50",
+        "name_raw": "Cade Berrett",
+        "position_raw": "C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_97b8709c-4dc4-40c9-af18-0b634e765b2d",
+    "team_season_id": "TS_team-UT-logan-logan-grizzlies-basketball_2026-27",
+    "import_session_id": "IS_42beac32-4a93-4608-9f75-6bb1d27f2edd",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/logan/logan-grizzlies/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 16,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Jules Cano",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "2",
+        "name_raw": "Treyson Covington",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "3",
+        "name_raw": "Lance Udy",
+        "position_raw": "SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "4",
+        "name_raw": "Alan Gonzalez Vasquez",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Grayson Cornett",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "10",
+        "name_raw": "Alex Moto",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "11",
+        "name_raw": "Gage Moon",
+        "position_raw": "SF, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "13",
+        "name_raw": "Marcus Shopbell",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "14",
+        "name_raw": "Eli Steele",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "20",
+        "name_raw": "Treyson Hernandez",
+        "position_raw": "PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "21",
+        "name_raw": "Ethan Woolley",
+        "position_raw": "SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "23",
+        "name_raw": "Jay Lujan",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "24",
+        "name_raw": "Dalton Bess",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "25",
+        "name_raw": "Ozi Fryer",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "35",
+        "name_raw": "Grayden Olsen",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "41",
+        "name_raw": "Dorian Nolasco",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_d94d7967-6017-4dc8-9f0c-8de725803cb4",
+    "team_season_id": "TS_team-UT-delta-delta-rabbits-basketball_2026-27",
+    "import_session_id": "IS_c74252ee-9cd7-43ae-8b30-08c8fd2d6547",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/delta/delta-rabbits/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 13,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Clayton Jenks",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Davis Covey",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "5",
+        "name_raw": "Kix Riding",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "12",
+        "name_raw": "Cody May",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "13",
+        "name_raw": "Conner Smith",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "14",
+        "name_raw": "Bodey Shurtz",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "15",
+        "name_raw": "Jaxon Kolste",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "23",
+        "name_raw": "Haden Cleaver",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "24",
+        "name_raw": "Glade Western",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "25",
+        "name_raw": "Korver Pace",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "32",
+        "name_raw": "Noah Sharpe",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "33",
+        "name_raw": "Dylan Cleaver",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "34",
+        "name_raw": "Tyler Davis",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_2e283687-9223-4efd-be0e-ea72840e03b5",
+    "team_season_id": "TS_team-UT-blanding-san-juan-broncos-basketball_2026-27",
+    "import_session_id": "IS_07883b5a-ddec-4f2c-99b5-169a97973d3e",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/blanding/san-juan-broncos/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 18,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Cal Crofts",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Stetson Johnson",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Benny Long",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Jonah John",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Sammie Allred",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "11",
+        "name_raw": "Colt Workman",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "13",
+        "name_raw": "Thunder Slavens",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "14",
+        "name_raw": "Quincy Singer",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "15",
+        "name_raw": "Andrew Moses",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "21",
+        "name_raw": "Randall Black",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "23",
+        "name_raw": "Braddock Mortensen",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "24",
+        "name_raw": "Kreed Herring",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "25",
+        "name_raw": "Wyatt Ivins",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "30",
+        "name_raw": "Jay Crofts",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "31",
+        "name_raw": "Spencer Pehrson",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Stockton Holden",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "35",
+        "name_raw": "Jag Bradford",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "55",
+        "name_raw": "Lincoln Black",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_a8e9e378-9f09-4ef3-bac4-d0b260597e02",
+    "team_season_id": "TS_team-UT-duchesne-duchesne-eagles-basketball_2026-27",
+    "import_session_id": "IS_21b08539-3b2d-4df6-a74d-fb58909467d6",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/duchesne/duchesne-eagles/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 20,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "1",
+        "name_raw": "Ridge Hanberg",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "2",
+        "name_raw": "Gatlin Davies",
+        "position_raw": "G",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "3",
+        "name_raw": "Stockton Ewell",
+        "position_raw": "F",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "4",
+        "name_raw": "Danny Anaya",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Calvin Jensen",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "11",
+        "name_raw": "Ryker Koerner",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "12",
+        "name_raw": "Marshall Torgerson",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "13",
+        "name_raw": "Brigg Gardner",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "15",
+        "name_raw": "Brayden Robbins",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "20",
+        "name_raw": "Kade Brady",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "21",
+        "name_raw": "Rylee Helms",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "22",
+        "name_raw": "Blaine Hoopes",
+        "position_raw": "F",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "23",
+        "name_raw": "Jackson Betts",
+        "position_raw": "F",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "24",
+        "name_raw": "Gaige Rose",
+        "position_raw": "F",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "30",
+        "name_raw": "Will Stansfield",
+        "position_raw": "F",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Landon Runyan",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "33",
+        "name_raw": "Kache Reilley",
+        "position_raw": "C",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "45",
+        "name_raw": "Cruz Kielbasa",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 18,
+        "jersey_raw": "50",
+        "name_raw": "Dominic Torgerson",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 19,
+        "jersey_raw": "55",
+        "name_raw": "Daxtyn Baker",
+        "position_raw": "F",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_41938c1e-6f08-49db-91b3-2bc7f7d0980a",
+    "team_season_id": "TS_team-UT-beaver-beaver-beavers-basketball_2026-27",
+    "import_session_id": "IS_1fea0def-4953-40ac-83d2-e55d4f6a47ab",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/beaver/beaver-beavers/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 14,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Davis Carter",
+        "position_raw": "PG, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Kaleb Engstrom",
+        "position_raw": "SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Beckham Beaumont",
+        "position_raw": "SG, PG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Emmet Lurth",
+        "position_raw": "PF, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "4",
+        "name_raw": "Riker Gillins",
+        "position_raw": "SF, SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "5",
+        "name_raw": "Tyge Blomquist",
+        "position_raw": "C, PF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "10",
+        "name_raw": "Noah Tobey",
+        "position_raw": "SF, SG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "11",
+        "name_raw": "Schevion Ormsby",
+        "position_raw": "PF, SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "12",
+        "name_raw": "Emmett Albrecht",
+        "position_raw": "SF",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "20",
+        "name_raw": "Maddox Murdock",
+        "position_raw": "SF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "22",
+        "name_raw": "Trey Vasquez",
+        "position_raw": "PF, C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "30",
+        "name_raw": "Dawson Orton",
+        "position_raw": "PF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "31",
+        "name_raw": "Krosby Hollingshead",
+        "position_raw": "PG",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "33",
+        "name_raw": "Klein Brown",
+        "position_raw": "PF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_e5e44032-6023-4499-be52-36203d4a0785",
+    "team_season_id": "TS_team-UT-randolph-rich-rebels-basketball_2026-27",
+    "import_session_id": "IS_26ae7819-b7ba-4e3d-b44d-92258d523d61",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/randolph/rich-rebels/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 22,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Joshua Gregory",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "1",
+        "name_raw": "Jaxon Leavitt",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "2",
+        "name_raw": "Conrad Carrillo",
+        "position_raw": "G",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "3",
+        "name_raw": "Hutson Robinson",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "JD Keetch",
+        "position_raw": "PF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "10",
+        "name_raw": "KC Huffaker",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "11",
+        "name_raw": "Porter O'Meally",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "12",
+        "name_raw": "Brady Cornia",
+        "position_raw": "G",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "13",
+        "name_raw": "Nash Parry",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "14",
+        "name_raw": "Paxton Nicolodemos",
+        "position_raw": "G",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "15",
+        "name_raw": "Vallen Cornia",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "20",
+        "name_raw": "Karsyn Groll",
+        "position_raw": "SF",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "21",
+        "name_raw": "Dustin Reed",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "22",
+        "name_raw": "Wyatt Tingey",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "23",
+        "name_raw": "Will Hoffman",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "25",
+        "name_raw": "Teaghan Seamons",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "30",
+        "name_raw": "Wyatt O'Mealy",
+        "position_raw": "G",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 17,
+        "jersey_raw": "34",
+        "name_raw": "Bode O'Mealy",
+        "position_raw": "C",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 18,
+        "jersey_raw": "35",
+        "name_raw": "Conner Argyle",
+        "position_raw": "PF",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 19,
+        "jersey_raw": "42",
+        "name_raw": "Bentzen Stringham",
+        "position_raw": "G",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 20,
+        "jersey_raw": "44",
+        "name_raw": "Colt Limb",
+        "position_raw": "PF",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 21,
+        "jersey_raw": "45",
+        "name_raw": "Carson Nelson",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
+  },
+  {
+    "id": "RS_9c134001-6378-4152-8cfd-013afa8c7967",
+    "team_season_id": "TS_team-UT-milford-milford-tigers-basketball_2026-27",
+    "import_session_id": "IS_379458a9-50b2-46f0-8a70-5b4a8834e408",
+    "source_id": "SRC_maxpreps_com",
+    "source_url": "https://www.maxpreps.com/ut/milford/milford-tigers/basketball/roster/",
+    "fetched_at": "2026-12-27T01:33:38.596Z",
+    "parser_version": "roster-0.1.0",
+    "row_count": 17,
+    "parsed_status": "parsed",
+    "rows_raw": [
+      {
+        "index": 0,
+        "jersey_raw": "0",
+        "name_raw": "Braylon Swiger",
+        "position_raw": "",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 1,
+        "jersey_raw": "2",
+        "name_raw": "Marco Saavedra",
+        "position_raw": "SF, SG",
+        "class_year_raw": "Sr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 2,
+        "jersey_raw": "3",
+        "name_raw": "Koy Smith",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 3,
+        "jersey_raw": "4",
+        "name_raw": "Kasen Smith",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 4,
+        "jersey_raw": "5",
+        "name_raw": "Braxton Ihde",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 5,
+        "jersey_raw": "10",
+        "name_raw": "Carter Cluff",
+        "position_raw": "",
+        "class_year_raw": "So.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 6,
+        "jersey_raw": "11",
+        "name_raw": "Tyce Barnes",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 7,
+        "jersey_raw": "13",
+        "name_raw": "Holden Bailey",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 8,
+        "jersey_raw": "15",
+        "name_raw": "Kamdon Spaulding",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 9,
+        "jersey_raw": "20",
+        "name_raw": "Bruno Gomez",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 10,
+        "jersey_raw": "22",
+        "name_raw": "Monty Wunderlich",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 11,
+        "jersey_raw": "23",
+        "name_raw": "Colson Carney",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 12,
+        "jersey_raw": "24",
+        "name_raw": "Crew Griffiths",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 13,
+        "jersey_raw": "25",
+        "name_raw": "Crew Schofield",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 14,
+        "jersey_raw": "30",
+        "name_raw": "Drey Tsosie",
+        "position_raw": "",
+        "class_year_raw": "Fr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 15,
+        "jersey_raw": "32",
+        "name_raw": "Breckin Lambeth",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      },
+      {
+        "index": 16,
+        "jersey_raw": "33",
+        "name_raw": "Slade Kesler",
+        "position_raw": "",
+        "class_year_raw": "Jr.",
+        "height_raw": "",
+        "weight_raw": "",
+        "player_url": ""
+      }
+    ],
+    "confidence": 0.9
   }
 ]
