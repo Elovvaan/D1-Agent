@@ -64,8 +64,12 @@ export const metadata: Metadata = {
     images: [shareImage]
   },
   icons: {
-    icon: "/brand/MYD1 LOGO.png",
-    apple: "/brand/MYD1 LOGO.png"
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" }
+    ],
+    apple: "/apple-touch-icon.png"
   }
 };
 
