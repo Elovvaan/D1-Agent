@@ -68,8 +68,9 @@ export async function generateCoverageDraft(form: FormData) {
     redirect("/operations/coverage-agent?error=agent");
   }
 
-  const payload = await response.json().catch(() => ({})) as { output_text?: unknown };
-  const generatedCopy = typeof payload.output_text === "string" ? payload.output_text.trim() : "";
+  const payload = await response.json().catch(() => ({})) as { output_text?: unknown; output?: Array<{ content?: Array<{ type?: string; text?: string }> }> };
+  const outputText = typeof payload.output_text === "string" ? payload.output_text : (payload.output ?? []).flatMap((item) => item.content ?? []).filter((item) => item.type === "output_text" && typeof item.text === "string").map((item) => item.text).join("\\n");
+  const generatedCopy = outputText.trim();
   if (!generatedCopy) redirect("/operations/coverage-agent?error=empty");
 
   await saveCoverageAgentDraft({ athlete, school, sport, matchup, verifiedFacts, angle, generatedCopy });
