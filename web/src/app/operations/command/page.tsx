@@ -20,7 +20,8 @@ const tools: Array<{ label: string; href: string; detail: string; icon: LucideIc
   { label: "Coverage and Growth", href: "/operations/growth", detail: "Media review, coverage, and recruiting follow-ups", icon: Trophy },
   { label: "Game Intake", href: "/operations/games", detail: "Schedules, scores, film", icon: Trophy },
   { label: "Locked In Events", href: "/operations/events", detail: "Events, passes, wristbands", icon: ShieldCheck },
-  { label: "AI Builder", href: "/operations?tab=locked-in", detail: "Agents and workflows", icon: Bot },
+  { label: "AI Coverage Agent", href: "/operations/coverage-agent", detail: "Draft recaps and social copy for review", icon: Bot },
+  { label: "AI Builder", href: "/operations/ai-builder", detail: "Agent blueprints and workflows", icon: Bot },
   { label: "System", href: "/operations?tab=about", detail: "Storage and deploy", icon: Database }
 ];
 function readItems<T>(fileName: string) { return readJsonSync<{ items?: T[] }>(userStatePath(fileName), { items: [] }).items ?? []; }
